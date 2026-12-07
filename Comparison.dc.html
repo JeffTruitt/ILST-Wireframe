@@ -42,14 +42,14 @@ input:focus-visible,select:focus-visible{outline:2px solid #2f6690;outline-offse
 
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
 <div style="padding: 16px 24px; border-bottom: 1px solid #eceef1; font-size: 12px; color: #4a5a70; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
-<span>Projects / {{ m.crumbA }} / <b style="color: #1a2942">Comparison with {{ m.nameB }}</b></span>
+<span>Projects / {{ m.crumbA }} / <b style="color: #1a2942">{{ m.crumbTail }}</b></span>
 <sc-if value="{{ m.isWi }}" hint-placeholder-val="{{ true }}"><span style="color: #1f5c3d">Your changes are saved to {{ m.nameB }}</span></sc-if>
 </div>
 
 <div style="padding: 20px 24px 0; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
-<h1 style="margin: 0; font-size: 18px; font-weight: 700">Comparison | {{ m.title }}</h1>
+<h1 style="margin: 0; font-size: 18px; font-weight: 700">{{ m.kindLabel }} | {{ m.title }}</h1>
 <span style="{{ m.pillStyle }}">{{ m.pill }}</span>
 </div>
 <div style="font-size: 11px; color: #4a5a70">{{ m.sub }}</div>
@@ -60,13 +60,14 @@ input:focus-visible,select:focus-visible{outline:2px solid #2f6690;outline-offse
 </div>
 </div>
 
-<div style="margin: 16px 24px 0; display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); align-items: stretch">
+<div style="{{ m.pairStyle }}">
 <div style="position: relative; border: 1px solid #d5dae1; border-radius: 8px; padding: 12px 52px 12px 14px; background: #fff">
 <div style="font-size: 10px; color: #4a5a70; letter-spacing: 0.06em; text-transform: uppercase">{{ m.a.kind }}</div>
 <div style="font-size: 14px; font-weight: 600; margin-top: 2px">{{ m.a.name }}</div>
 <div style="font-size: 11px; color: #4a5a70; margin-top: 2px">{{ m.a.meta }}</div>
 <button type="button" aria-label="{{ m.a.open }}" title="{{ m.a.open }}" style="position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 1px solid #d5dae1; border-radius: 6px; background: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8 2h4v4M12 2L6.5 7.5M10.5 8v3.5a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1H6" fill="none" stroke="#1a2942" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </div>
+<sc-if value="{{ m.showB }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: #4a5a70">vs</div>
 <div style="{{ m.b.style }}">
 <div style="font-size: 10px; color: #4a5a70; letter-spacing: 0.06em; text-transform: uppercase">{{ m.b.kind }}</div>
@@ -74,8 +75,9 @@ input:focus-visible,select:focus-visible{outline:2px solid #2f6690;outline-offse
 <div style="font-size: 11px; color: #4a5a70; margin-top: 2px">{{ m.b.meta }}</div>
 <button type="button" aria-label="{{ m.b.open }}" title="{{ m.b.open }}" style="position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 1px solid #d5dae1; border-radius: 6px; background: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8 2h4v4M12 2L6.5 7.5M10.5 8v3.5a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1H6" fill="none" stroke="#1a2942" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
 </div>
+</sc-if>
 </div>
-<div style="margin: 8px 24px 0; font-size: 11px; color: #4a5a70">This comparison is a child of both. Open it from either one. It shows only what differs.</div>
+<div style="margin: 8px 24px 0; font-size: 11px; color: #4a5a70">{{ m.childNote }}</div>
 
 <div role="tablist" aria-label="Comparison sections" style="margin: 16px 24px 0; border-bottom: 1px solid #e2e5ea; display: flex; gap: 28px">
 <sc-for list="{{ m.tabs }}" as="t" hint-placeholder-count="3">
@@ -306,8 +308,8 @@ addCh({ ap: { table: nf.table === 'Runoff' ? 'Deposit runoff' : nf.table, leaf: 
 const chRows = ch.map((c, i) => ({ n: String(i + 1), table: c.table, leaf: c.leaf, change: c.change, effect: c.effect, effStyle: 'font-size:11px;border-radius:10px;padding:2px 10px;border:1px solid ' + (c.effect === 'Relief' ? '#9fd1b4' : '#e8b48a') + ';color:' + (c.effect === 'Relief' ? '#1f5c3d' : '#b3560f') + ';', recalc: c.rec === 'Recalculates' ? 'Recalculates (~20 s)' : 'Instant', recStyle: 'font-size:11px;font-weight:600;border-radius:10px;padding:2px 10px;' + (c.rec === 'Recalculates' ? 'background:#fdf0d5;color:#7a4b00;' : 'background:#e3f1e9;color:#1f5c3d;'), remove: () => this.setState({ ch: ch.filter((_, j) => j !== i) }) }));
 const n = ch.length;
 const m = {
-isWi: !run, nameB: nameB, crumbA: nameA, title: nameA + ' vs ' + nameB,
-pill: run ? 'Run comparison' : 'What-if comparison', pillStyle: 'font-size:11px;font-weight:600;border-radius:10px;padding:2px 10px;' + (run ? 'background:#e8f1fa;color:#1f4f75;' : 'background:#fff;color:#1f4f75;border:1px dashed #2f6690;'),
+isWi: !run, nameB: nameB, crumbA: nameA, kindLabel: run ? 'Comparison' : 'What-If', crumbTail: run ? 'Comparison with ' + nameB : nameB, showB: run, pairStyle: run ? 'margin: 16px 24px 0; display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); align-items: stretch' : 'margin: 16px 24px 0; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch', childNote: run ? 'This comparison is a child of both. Open it from either one. It shows only what differs.' : 'This what-if is a child of the project. It shows only what differs.', title: nameA + ' vs ' + nameB,
+pill: run ? 'Run comparison' : 'What-if', pillStyle: 'font-size:11px;font-weight:600;border-radius:10px;padding:2px 10px;' + (run ? 'background:#e8f1fa;color:#1f4f75;' : 'background:#fff;color:#1f4f75;border:1px dashed #2f6690;'),
 sub: run ? 'Today\u2019s run against yesterday\u2019s: assumptions, positions and results, differences only' : 'The project against its what-if project: same positions, so the assumptions and the results are what differ',
 a: run ? { kind: 'Project \u00b7 today', name: nameA + ' (today)', meta: 'Complete \u00b7 as-of 2026-12-01 \u00b7 Release R3', open: 'Open project' } : { kind: 'Project', name: nameA, meta: 'Complete \u00b7 as-of 2026-09-30 \u00b7 Release R3 (Production)', open: 'Open project' },
 b: run ? { kind: 'Project \u00b7 yesterday', name: nameB + ' (yesterday)', meta: 'Attested \u00b7 as-of 2026-11-30 \u00b7 Release R2 (superseded)', open: 'Open project', style: 'position: relative; border: 1px solid #d5dae1; border-radius: 8px; padding: 12px 52px 12px 14px; background: #fff' } : { kind: 'What-if Project', name: nameB, meta: 'Opened from ' + nameA + ' \u00b7 not for reporting \u00b7 assumption set ' + nameB, open: 'Open what-if project', style: 'position: relative; border: 1px dashed #2f6690; border-radius: 8px; padding: 12px 52px 12px 14px; background: #fff' },
