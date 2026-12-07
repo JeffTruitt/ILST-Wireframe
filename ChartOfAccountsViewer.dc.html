@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Chart of accounts viewer</title>
+<script src="./support.js"></script>
+<script src="./vendor/highcharts.js"></script>
+<link rel="stylesheet" href="app.css">
+<script src="./app.js" defer></script>
+<link rel="stylesheet" href="ds/empyrean-explorer/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
+input:focus-visible,select:focus-visible{outline:2px solid #2f6690;outline-offset:1px}
+</style>
+</helmet>
+<div style="{{ outerStyle }}">
+<sc-if value="{{ showFrame }}" hint-placeholder-val="{{ true }}">
+<div style="width: 190px; flex: none; background: #2d3e50; color: #e6ebf1; display: flex; flex-direction: column">
+<div style="padding: 18px 14px 6px; display: flex; align-items: center; justify-content: space-between">
+<svg width="46" height="28" viewBox="0 0 46 28" aria-label="Empyrean Solutions" role="img"><path d="M2 26V14M8 26V8M14 26V3M20 26V10M26 26V5M32 26V12M38 26V9M44 26V16" stroke="#fff" stroke-width="3.2" fill="none"></path></svg>
+<span style="width: 12px; height: 12px; border: 1.5px solid #c3ccd6; border-radius: 50%; display: inline-block" aria-hidden="true"></span>
+</div>
+<div style="padding: 10px 14px 14px; font-size: 9px; letter-spacing: 0.08em; color: #aeb9c6">ILST</div>
+<div style="padding: 10px 14px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 2px; display: inline-block"></span>Workspace<span style="margin-left: auto; font-size: 9px">&#709;</span></div>
+<div style="padding: 10px 14px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 2px; display: inline-block"></span>Assumption Library<span style="margin-left: auto; font-size: 9px">&#708;</span></div>
+<div style="background: #263545">
+<div style="padding: 10px 14px 10px 30px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 2px; display: inline-block"></span>Entities</div>
+<div style="padding: 10px 14px 10px 30px; display: flex; gap: 8px; align-items: center; background: #3a4c5f; font-weight: 600; color: #fff"><span style="width: 10px; height: 10px; border: 1.5px solid #fff; border-radius: 2px; display: inline-block"></span>Chart of accounts</div>
+<div style="padding: 10px 14px 10px 30px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 2px; display: inline-block"></span>Scenarios</div>
+<div style="padding: 10px 14px 10px 30px; display: flex; gap: 8px; align-items: center; "><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 2px; display: inline-block"></span>Assumption tables</div>
+<div style="padding: 10px 14px 10px 30px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 50%; display: inline-block"></span>Limits &amp; Triggers</div>
+<div style="padding: 10px 14px 10px 30px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 2px; display: inline-block"></span>Sign-off</div>
+</div>
+<div style="padding: 10px 14px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 50%; display: inline-block"></span>Governance<span style="margin-left: auto; font-size: 9px">&#709;</span></div>
+<div style="margin-top: auto; border-top: 1px solid #3d4f62; padding: 14px; display: flex; gap: 8px; align-items: center">
+<span style="width: 18px; height: 18px; border-radius: 50%; background: #d9803a; color: #fff; font-size: 8px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">EC</span>Eoin Cronin<span style="margin-left: auto; font-size: 9px">&#709;</span>
+</div>
+</div>
+</sc-if>
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<sc-if value="{{ showFrame }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px 24px; border-bottom: 1px solid #eceef1; font-size: 12px; color: #4a5a70">Assumption Library / <b style="color: #1a2942">Chart of accounts</b></div>
+</sc-if>
+
+<div style="padding: 20px 24px 24px">
+<div style="display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<h1 style="margin: 0; font-size: 18px; font-weight: 700">{{ pageTitle }}</h1>
+<div style="font-size: 11px; color: #4a5a70">The account hierarchy used for liquidity stress testing. Leaf accounts set the rows of the assumption tables.</div>
+</div>
+<label style="display: flex; flex-direction: column; gap: 4px; font-size: 10px; color: #3a4a60">Chart version
+<select value="{{ ver }}" onChange="{{ setVer }}" disabled="{{ pickerLocked }}" aria-label="Chart version" style="border: 1px solid #d5dae1; border-radius: 6px; padding: 7px 10px; min-height: 36px; min-width: 240px; font-size: 12px; font-weight: 600; background: #fff; color: #1a2942">
+<option value="V4">Version 4 11.2026 (draft)</option>
+<option value="V3">Version 3 09.2026 (current)</option>
+<option value="V2">Version 2 05.2026 (superseded)</option>
+</select>
+</label>
+</div>
+<div style="margin-top: 16px; background: #f7f8fa; border: 1px solid #eceef1; border-radius: 8px; padding: 10px 14px; display: flex; gap: 10px 12px; align-items: center; flex-wrap: wrap">
+<span style="font-size: 12px; font-weight: 600">{{ head.label }}</span>
+<span style="{{ head.pillStyle }}">Type: {{ head.pill }}</span>
+<span style="{{ head.modeStyle }}">{{ head.mode }}</span>
+<span style="font-size: 11px; color: #4a5a70">{{ head.meta }}</span>
+<span style="margin-left: auto; display: flex; gap: 8px; align-items: center">
+<sc-for list="{{ actions }}" as="a" hint-placeholder-count="3">
+<button type="button" onClick="{{ a.pick }}" style="{{ a.style }}">{{ a.label }}</button>
+</sc-for>
+</span>
+</div>
+<sc-if value="{{ hasBanner }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 12px; background: #eaf3fd; border: 1px solid #d6e6f8; border-radius: 6px; padding: 10px 14px; font-size: 11px; color: #1d4f91">{{ banner }}</div>
+</sc-if>
+<div style="margin-top: 16px; border: 1px solid #eceef1; border-radius: 8px">
+<sc-if value="{{ coa.showTabs }}" hint-placeholder-val="{{ true }}"><div role="tablist" aria-label="Chart of accounts views" style="border-bottom: 1px solid #eceef1; padding: 0 14px; display: flex; gap: 22px">
+<sc-for list="{{ coa.subTabs }}" as="t" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+</sc-for>
+</div></sc-if>
+<sc-if value="{{ coa.showTable }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 14px">
+<div style="display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-bottom: 12px">
+<div style="font-size: 11px; color: #4a5a70; max-width: 640px">{{ coa.summary }}</div>
+<div style="display: flex; gap: 8px">
+<sc-if value="{{ coa.hasFilters }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ coa.clearFilters }}" style="background: #fff; border: 1px solid #1a2942; border-radius: 5px; padding: 6px 12px; min-height: 36px; font-size: 11px; color: #1a2942">Clear filters</button></sc-if>
+<button type="button" onClick="{{ coa.expandAll }}" style="background: #fff; border: 1px solid #d5dae1; border-radius: 5px; padding: 6px 12px; min-height: 36px; font-size: 11px; color: #1a2942">Expand all</button>
+<button type="button" onClick="{{ coa.collapseAll }}" style="background: #fff; border: 1px solid #d5dae1; border-radius: 5px; padding: 6px 12px; min-height: 36px; font-size: 11px; color: #1a2942">Collapse all</button>
+<button type="button" style="background: #fff; border: 1px solid #d5dae1; border-radius: 5px; padding: 6px 12px; min-height: 36px; font-size: 11px; color: #1a2942">&#10697; Copy table</button>
+</div>
+</div>
+<datalist id="dl-pg"><option value="Cash and reserves"></option><option value="Securities"></option><option value="Loans"></option><option value="Commitments"></option><option value="Non-maturity deposits"></option><option value="Time deposits"></option><option value="Secured funding"></option><option value="Unsecured funding"></option><option value="Derivatives"></option><option value="Contingent capacity"></option><option value="Other: known future flows"></option></datalist><datalist id="dl-hq"><option value="Level 1"></option><option value="Level 2A"></option><option value="Level 2B"></option><option value="Non-HQLA"></option></datalist><datalist id="dl-yn"><option value="Yes"></option><option value="No"></option></datalist><datalist id="dl-lob"><option value="Treasury"></option><option value="Commercial"></option><option value="Consumer"></option><option value="Retail"></option><option value="Corporate"></option></datalist><datalist id="dl-fac"><option value="Credit"></option><option value="Liquidity"></option></datalist><datalist id="dl-dest"><option value="CAP_FHLB"></option><option value="SEC_UST_AFS"></option></datalist>
+<div style="overflow-x: auto; border: 1px solid #e6e9ee; border-radius: 6px">
+<div role="treegrid" aria-label="Chart of accounts: data loaded, with attributes" style="min-width: {{ coa.minW }}px">
+<div role="row" style="display: grid; grid-template-columns: {{ coa.grid }}; background: #fafbfc">
+<sc-for list="{{ coa.heads }}" as="h" hint-placeholder-count="13">
+<div role="columnheader" aria-sort="{{ h.aria }}" style="{{ h.sx }}"><button type="button" onClick="{{ h.pick }}" style="{{ h.btn }}">{{ h.label }}<span style="{{ h.indStyle }}" aria-hidden="true">{{ h.ind }}</span></button></div>
+</sc-for>
+</div>
+<sc-if value="{{ coa.showPos }}" hint-placeholder-val="{{ false }}">
+<div role="row" style="display: grid; grid-template-columns: {{ coa.grid }}">
+<div role="cell" style="{{ coa.fcellFirst }}"><input type="text" aria-label="Filter title" placeholder="Search title" value="{{ coa.fv.label }}" onChange="{{ coa.fs.label }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"></div>
+<div role="cell" style="{{ coa.fcell }}"><input type="text" aria-label="Filter mnemonic" placeholder="Search mnemonic" value="{{ coa.fv.mn }}" onChange="{{ coa.fs.mn }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"></div>
+<div role="cell" style="{{ coa.fcell }}"><input type="text" aria-label="Filter Acc #" placeholder="Search Acc #" value="{{ coa.fv.code }}" onChange="{{ coa.fs.code }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"></div>
+<div role="cell" style="{{ coa.fcell }}"><input type="text" aria-label="Filter minimum balance" placeholder="Min balance" value="{{ coa.fv.bal }}" onChange="{{ coa.fs.bal }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"></div>
+</div>
+</sc-if>
+<sc-if value="{{ coa.showFull }}" hint-placeholder-val="{{ true }}">
+<div role="row" style="display: grid; grid-template-columns: {{ coa.grid }}">
+<div role="cell" style="{{ coa.fcellFirst }}"><input type="text" aria-label="Filter title" placeholder="Search title" value="{{ coa.fv.label }}" onChange="{{ coa.fs.label }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"></div>
+<div role="cell" style="{{ coa.fcell }}"><input type="text" aria-label="Filter Search Acc #" placeholder="Search Acc #" value="{{ coa.fv.code }}" onChange="{{ coa.fs.code }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"></div>
+<div role="cell" style="{{ coa.fcell }}"><input type="text" aria-label="Filter Search mnemonic" placeholder="Search mnemonic" value="{{ coa.fv.mn }}" onChange="{{ coa.fs.mn }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"></div>
+<div role="cell" style="{{ coa.fcell }}"><select aria-label="Filter Any group" value="{{ coa.fv.pg }}" onChange="{{ coa.fs.pg }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"><option value="">Any group</option><option value="Cash and reserves">Cash and reserves</option><option value="Securities">Securities</option><option value="Loans">Loans</option><option value="Commitments">Commitments</option><option value="Non-maturity deposits">Non-maturity deposits</option><option value="Time deposits">Time deposits</option><option value="Secured funding">Secured funding</option><option value="Unsecured funding">Unsecured funding</option><option value="Derivatives">Derivatives</option><option value="Contingent capacity">Contingent capacity</option><option value="Other: known future flows">Other: known future flows</option></select></div>
+<div role="cell" style="{{ coa.fcell }}"><input type="text" aria-label="Filter Search parent" placeholder="Search parent" value="{{ coa.fv.parent }}" onChange="{{ coa.fs.parent }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"></div>
+<div role="cell" style="{{ coa.fcell }}"><input type="text" aria-label="Filter Min records" placeholder="Min records" value="{{ coa.fv.rec }}" onChange="{{ coa.fs.rec }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"></div>
+<div role="cell" style="{{ coa.fcell }}"><select aria-label="Filter Any measure" value="{{ coa.fv.measure }}" onChange="{{ coa.fs.measure }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"><option value="">Any measure</option><option value="Balance">Balance</option><option value="Market value">Market value</option><option value="Undrawn">Undrawn</option><option value="Notional">Notional</option><option value="Lendable value">Lendable value</option></select></div>
+<div role="cell" style="{{ coa.fcell }}"><input type="text" aria-label="Filter Min $M" placeholder="Min $M" value="{{ coa.fv.amt }}" onChange="{{ coa.fs.amt }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"></div>
+<div role="cell" style="{{ coa.fcell }}"><select aria-label="Filter Any level" value="{{ coa.fv.hq }}" onChange="{{ coa.fs.hq }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"><option value="">Any level</option><option value="Level 1">Level 1</option><option value="Level 2A">Level 2A</option><option value="Level 2B">Level 2B</option><option value="Non-HQLA">Non-HQLA</option></select></div>
+<div role="cell" style="{{ coa.fcell }}"><select aria-label="Filter Any" value="{{ coa.fv.buf }}" onChange="{{ coa.fs.buf }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"><option value="">Any</option><option value="Yes">Yes</option><option value="No">No</option></select></div>
+<div role="cell" style="{{ coa.fcell }}"><select aria-label="Filter Any line" value="{{ coa.fv.lob }}" onChange="{{ coa.fs.lob }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"><option value="">Any line</option><option value="Treasury">Treasury</option><option value="Commercial">Commercial</option><option value="Consumer">Consumer</option><option value="Retail">Retail</option><option value="Corporate">Corporate</option></select></div>
+<div role="cell" style="{{ coa.fcell }}"><select aria-label="Filter Any type" value="{{ coa.fv.fac }}" onChange="{{ coa.fs.fac }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"><option value="">Any type</option><option value="Credit">Credit</option><option value="Liquidity">Liquidity</option></select></div>
+<div role="cell" style="{{ coa.fcell }}"><select aria-label="Filter Any destination" value="{{ coa.fv.dest }}" onChange="{{ coa.fs.dest }}" style="width: 100%; box-sizing: border-box; border: 1px solid #d5dae1; border-radius: 4px; padding: 5px 8px; min-height: 32px; font-size: 11px; background: #fff; color: #1a2942"><option value="">Any destination</option><option value="CAP_FHLB">CAP_FHLB</option><option value="SEC_UST_AFS">SEC_UST_AFS</option></select></div>
+<sc-if value="{{ coa.editable }}" hint-placeholder-val="{{ false }}"><div role="cell" style="{{ coa.fcell }}"></div></sc-if>
+</div>
+</sc-if>
+<sc-for list="{{ coa.rows }}" as="r" hint-placeholder-count="12">
+<div role="row" style="display: grid; grid-template-columns: {{ coa.grid }}">
+<div role="rowheader" style="position: sticky; left: 0; z-index: 1; background: #fff; border-right: 1px solid #e6e9ee; border-bottom: 1px solid #eef0f3; padding: 2px 10px 2px {{ r.pad }}px; display: flex; align-items: center; gap: 2px; font-size: 11px; min-height: 32px; font-weight: {{ r.fw }}; color: {{ r.color }}">
+<sc-if value="{{ r.isNode }}" hint-placeholder-val="{{ true }}"><button type="button" aria-label="{{ r.toggleLabel }}" aria-expanded="{{ r.open }}" onClick="{{ r.toggle }}" style="width: 24px; height: 24px; flex: none; border: 0; background: none; border-radius: 4px; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" style="transform: rotate({{ r.rot }}deg)"><path d="M3 4.5 L6 7.5 L9 4.5" fill="none" stroke="#1a2942" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="transform-origin: 6px 6px; transform: rotate(-90deg)"></path></svg></button></sc-if>
+<sc-if value="{{ r.isLeaf }}" hint-placeholder-val="{{ false }}"><span style="width: 24px; flex: none; display: inline-block"></span></sc-if>
+<span>{{ r.label }}</span>
+</div>
+<sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="12">
+<div role="cell" style="{{ c.sx }}">
+<sc-if value="{{ c.isEdit }}" hint-placeholder-val="{{ false }}"><input type="text" list="{{ c.list }}" aria-label="{{ c.aria }}" value="{{ c.t }}" onChange="{{ c.set }}" style="{{ c.inStyle }}"></sc-if>
+<sc-if value="{{ c.isAct }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ c.pick }}" style="background: none; border: 0; padding: 0; min-height: 28px; font-size: 11px; color: #1f4f75; text-decoration: underline">{{ c.t }}</button></sc-if>
+<sc-if value="{{ c.isPlain }}" hint-placeholder-val="{{ true }}">{{ c.t }}</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+<sc-if value="{{ coa.empty }}" hint-placeholder-val="{{ false }}"><div style="padding: 18px 12px; font-size: 12px; color: #3a4a60">No accounts match the filters.</div></sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ coa.showAttrs }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 14px">
+<div style="overflow-x: auto; border: 1px solid #e6e9ee; border-radius: 6px">
+<sc-if value="{{ coa.editable }}" hint-placeholder-val="{{ false }}"><div style="font-size: 11px; color: #4a5a70; margin-bottom: 10px">Attribute definitions are fixed for this draft. Edit the attribute values on the Accounts tab.</div></sc-if>
+<div role="table" aria-label="Chart attributes" style="min-width: 760px">
+<div role="row" style="display: grid; grid-template-columns: minmax(180px, 1fr) 100px minmax(160px, 1fr) minmax(260px, 2fr) 90px; background: #fafbfc">
+<sc-for list="{{ coa.attrHeads }}" as="h" hint-placeholder-count="5">
+<div role="columnheader" style="border-right: 1px solid #e6e9ee; border-bottom: 1px solid #e6e9ee; padding: 9px 10px; font-size: 11px; font-weight: 600; color: #1a2942">{{ h.t }}</div>
+</sc-for>
+</div>
+<sc-for list="{{ coa.attrRows }}" as="r" hint-placeholder-count="5">
+<div role="row" style="display: grid; grid-template-columns: minmax(180px, 1fr) 100px minmax(160px, 1fr) minmax(260px, 2fr) 90px">
+<sc-for list="{{ r.cells }}" as="c" hint-placeholder-count="5">
+<div role="cell" style="border-right: 1px solid #e6e9ee; border-bottom: 1px solid #eef0f3; padding: 8px 10px; font-size: 11px; display: flex; align-items: center; min-height: 36px; color: #1a2942">
+<sc-if value="{{ c.isChip }}" hint-placeholder-val="{{ false }}"><span style="{{ c.chipStyle }}">{{ c.t }}</span></sc-if>
+<sc-if value="{{ c.isText }}" hint-placeholder-val="{{ true }}"><span>{{ c.t }}</span></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</div>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"version":{"editor":null,"default":"V3"},"ctx":{"editor":null,"default":"settings"},"versionPicker":{"editor":null,"default":true},"embedded":{"editor":null,"default":false},"$preview":{"width":1216,"height":1000}}'>
+class Component extends DCLogic {
+coaModel(S, ver, ctx) {
+const editable = ver === 'V4' && ctx !== 'run'; const inRun = ctx === 'run'; const tab = S.ct || (inRun ? 'positions' : 'accounts'); const pos = tab === 'positions';
+const ED = S.ed || {}; const RM = S.rm || {};
+const hist = ver === 'V2';
+const COA = [["Cash","At the Fed",11000,"CASH_FED","Cash at the Fed","","","Yes","Level 1"],["Securities","HQLA",12100,"SEC_UST_AFS","Treasuries, AFS","","","Yes","Level 1"],["Securities","HQLA",12200,"SEC_AGY_MBS","Agency MBS","","","Yes","Level 2A"],["Securities","HQLA",12300,"SEC_MUNI_IG","IG municipal bonds","","","Yes","Level 2B"],["Securities","Non-HQLA",12400,"SEC_CORP_BBB","Corporate bonds, BBB","","","No","Non-HQLA"],["Loans","Commercial",13100,"LN_CI_TERM","C&I term loans","","","",""],["Loans","Consumer",13200,"LN_RESI_MTG","Residential mortgages","","","",""],["Loans","Commercial",13300,"LN_CRE","Commercial real estate","","","",""],["Loans","Pipeline",13400,"LN_PIPELINE_MTG","Mortgage pipeline (committed)","","","",""],["Commitments","Credit facilities",18100,"CMT_CR_REV_IG","IG corporate revolvers","Credit","","",""],["Commitments","Liquidity facilities",18200,"CMT_LIQ_CP","CP backstops","Liquidity","","",""],["Commitments","Credit facilities",18300,"CMT_CR_UNCOMMITTED","Uncommitted credit lines","Credit","","",""],["Deposits","Retail",21100,"DEP_RET_UNINS","Retail deposits, uninsured","","","",""],["Deposits","Commercial",21200,"DEP_COM_OPER","Commercial operating deposits","","","",""],["Deposits","Intercompany",21300,"DEP_IC_PARENT","Deposit from the parent (intercompany)","","","",""],["Time deposits","Retail CDs",22100,"TD_RET_CD","Retail CDs","","","",""],["Time deposits","Brokered",22200,"TD_BROKERED","Brokered CDs","","","",""],["Secured funding","FHLB",23100,"SF_FHLB_ADV","FHLB advances","","CAP_FHLB","",""],["Secured funding","Repo",23200,"SF_REPO_UST","Repo borrowing on Treasuries","","SEC_UST_AFS","",""],["Secured lending","Reverse repo",14100,"SF_REVREPO_AGY","Reverse repo lent against agency MBS","","","",""],["Unsecured funding","Fed funds",24100,"UF_FED_FUNDS","Fed funds purchased","","","",""],["Unsecured funding","Senior debt",24200,"UF_SENIOR_DEBT","Senior notes issued","","","",""],["Derivatives","Rates",31000,"DRV_IRS","Interest-rate swaps","","","",""],["Other","Capital actions",41000,"OTH_DIVIDEND","Dividend","","","",""],["Other","Taxes",42000,"OTH_TAX","Tax payment","","","",""],["Contingent capacity","FHLB",91100,"CAP_FHLB","FHLB borrowing capacity","","","",""],["Contingent capacity","Federal Reserve",91200,"CAP_DW","Discount window","","","",""]];
+const TREE = {"CASH_FED":[["Assets","Cash","Reserves"],"Treasury"],"SEC_UST_AFS":[["Assets","Securities","HQLA","Level 1"],"Treasury"],"SEC_AGY_MBS":[["Assets","Securities","HQLA","Level 2A"],"Treasury"],"SEC_MUNI_IG":[["Assets","Securities","HQLA","Level 2B"],"Treasury"],"SEC_CORP_BBB":[["Assets","Securities","Non-HQLA","Corporate"],"Treasury"],"LN_CI_TERM":[["Assets","Loans","Commercial","C&I"],"Commercial"],"LN_CRE":[["Assets","Loans","Commercial","CRE"],"Commercial"],"LN_RESI_MTG":[["Assets","Loans","Consumer","Residential mortgage"],"Consumer"],"LN_PIPELINE_MTG":[["Off-balance sheet","Commitments","Mortgage pipeline"],"Consumer"],"CMT_CR_REV_IG":[["Off-balance sheet","Commitments","Credit facilities"],"Commercial"],"CMT_CR_UNCOMMITTED":[["Off-balance sheet","Commitments","Credit facilities"],"Commercial"],"CMT_LIQ_CP":[["Off-balance sheet","Commitments","Liquidity facilities"],"Commercial"],"DEP_RET_UNINS":[["Liabilities","Deposits","Retail","Non-maturity"],"Retail"],"DEP_COM_OPER":[["Liabilities","Deposits","Commercial","Operational"],"Commercial"],"DEP_IC_PARENT":[["Liabilities","Deposits","Intercompany"],"Corporate"],"TD_RET_CD":[["Liabilities","Deposits","Retail","Time"],"Retail"],"TD_BROKERED":[["Liabilities","Deposits","Wholesale","Brokered"],"Treasury"],"SF_FHLB_ADV":[["Liabilities","Borrowings","Secured","FHLB"],"Treasury"],"SF_REPO_UST":[["Liabilities","Borrowings","Secured","Repo"],"Treasury"],"SF_REVREPO_AGY":[["Assets","Secured lending","Reverse repo"],"Treasury"],"UF_FED_FUNDS":[["Liabilities","Borrowings","Unsecured","Fed funds"],"Treasury"],"UF_SENIOR_DEBT":[["Liabilities","Borrowings","Unsecured","Senior debt"],"Treasury"],"DRV_IRS":[["Off-balance sheet","Derivatives","Rates"],"Treasury"],"OTH_DIVIDEND":[["Equity","Capital actions","Dividends"],"Corporate"],"OTH_TAX":[["Liabilities","Other liabilities","Taxes"],"Corporate"],"CAP_FHLB":[["Off-balance sheet","Contingent capacity","FHLB"],"Treasury"],"CAP_DW":[["Off-balance sheet","Contingent capacity","Federal Reserve"],"Treasury"]};
+const AGG = {"CASH_FED":[1,500,"Balance"],"SEC_UST_AFS":[3,1306,"Market value"],"SEC_AGY_MBS":[2,900,"Market value"],"SEC_MUNI_IG":[1,200,"Market value"],"SEC_CORP_BBB":[1,20,"Market value"],"LN_CI_TERM":[2,30,"Balance"],"LN_RESI_MTG":[1,1282.5,"Balance"],"LN_CRE":[1,25,"Balance"],"CMT_CR_REV_IG":[1,60,"Undrawn"],"CMT_LIQ_CP":[1,50,"Undrawn"],"CMT_CR_UNCOMMITTED":[1,200,"Undrawn"],"DEP_RET_UNINS":[3,10000,"Balance"],"DEP_COM_OPER":[2,4000,"Balance"],"TD_RET_CD":[2,50,"Balance"],"TD_BROKERED":[1,40,"Balance"],"SF_FHLB_ADV":[1,500,"Balance"],"SF_REPO_UST":[2,300,"Balance"],"SF_REVREPO_AGY":[1,100,"Balance"],"UF_FED_FUNDS":[1,100,"Balance"],"UF_SENIOR_DEBT":[1,300,"Balance"],"DRV_IRS":[2,1400,"Notional"],"CAP_FHLB":[1,400,"Lendable value"],"CAP_DW":[1,300,"Lendable value"]};
+
+const PG = { 'Cash': 'Cash and reserves', 'Deposits': 'Non-maturity deposits', 'Secured lending': 'Loans', 'Other': 'Other: known future flows' };
+const BALM = ['Balance', 'Market value'];
+const info = (mn) => { const c = COA.find((x) => x[3] === mn); const a = AGG[mn] || [0, 0, '']; return { bal: BALM.indexOf(a[2]) >= 0 ? a[1] : 0, hasBal: BALM.indexOf(a[2]) >= 0 && a[0] > 0, mn: mn, name: c[4], num: c[2], rec: a[0], amt: a[1], measure: a[2], pg: PG[c[0]] || c[0], lob: TREE[mn][1], hq: c[8], buf: c[7], fac: c[5], dest: c[6] }; };
+const root = { key: '', name: '', kids: {}, leaves: [], depth: 0, code: 0 };
+COA.forEach((c) => { let n = root; TREE[c[3]][0].forEach((nm, i) => { const k = n.key ? n.key + '/' + nm : nm; if (!n.kids[nm]) n.kids[nm] = { key: k, name: nm, kids: {}, leaves: [], depth: i + 1, parent: n === root ? null : n, mn: nm.toUpperCase().replace(/[^A-Z0-9]+/g, '_') }; n = n.kids[nm]; }); n.leaves.push(c[3]); });
+const TORD = { 'Assets': 1, 'Liabilities': 2, 'Equity': 3, 'Off-balance sheet': 4, 'Cash': 1, 'Securities': 2, 'Secured lending': 3, 'Loans': 4, 'HQLA': 1, 'Non-HQLA': 2, 'Level 1': 1, 'Level 2A': 2, 'Level 2B': 3, 'Deposits': 1, 'Borrowings': 2, 'Other liabilities': 3, 'Retail': 1, 'Commercial': 2, 'Wholesale': 3, 'Non-maturity': 1, 'Operational': 1, 'Time': 2, 'Unsecured': 1, 'Secured': 2, 'Commitments': 1, 'Derivatives': 2, 'Contingent capacity': 3 };
+const everyLeaf = (n) => n.leaves.concat.apply(n.leaves.slice(), Object.keys(n.kids).map((k) => everyLeaf(n.kids[k])));
+const minCode = (n) => Math.min.apply(null, everyLeaf(n).map((l) => info(l).num));
+const orderedKids = (n) => Object.keys(n.kids).map((k) => n.kids[k]).sort((a, b) => ((TORD[a.name] || 50) - (TORD[b.name] || 50)) || (minCode(a) - minCode(b)));
+const STEP = [0, 100000, 1000, 100, 10, 1], L1 = { 'Assets': 100000, 'Liabilities': 200000, 'Equity': 300000, 'Off-balance sheet': 900000 };
+const LCODE = {}, LPARENT = {};
+const assign = (n) => {
+const ks = orderedKids(n), ls = n.leaves.slice().sort((a, b) => info(a).num - info(b).num);
+ks.forEach((k, i) => { k.code = (n === root && L1[k.name]) ? L1[k.name] : n.code + (i + 1) * STEP[k.depth]; assign(k); });
+ls.forEach((l, i) => { LCODE[l] = n.code + (ks.length + i + 1) * STEP[n.depth + 1]; LPARENT[l] = n; });
+};
+assign(root);
+const parentStr = (n) => n ? n.mn + ' ' + n.code : '';
+const leafInfo = (mn) => Object.assign(info(mn), { code: LCODE[mn], parent: parentStr(LPARENT[mn]) }, ED[mn] || {});
+const F = S.fl || {};
+const active = Object.keys(F).some((k) => F[k] !== '' && F[k] != null);
+const low = (x) => String(x == null ? '' : x).toLowerCase();
+const nv = (x) => { const v = parseFloat(String(x).replace(/,/g, '')); return isNaN(v) ? null : v; };
+const passes = (mn) => {
+const l = leafInfo(mn);
+if (F.label && low(l.name).indexOf(low(F.label)) < 0) return false;
+if (F.code && String(l.code).indexOf(F.code) < 0) return false;
+if (F.mn && low(l.mn).indexOf(low(F.mn)) < 0) return false;
+if (F.parent && low(l.parent).indexOf(low(F.parent)) < 0) return false;
+if (F.rec && nv(F.rec) !== null && !(l.rec >= nv(F.rec))) return false;
+if (F.bal && nv(F.bal) !== null && !(l.bal >= nv(F.bal))) return false;
+if (F.amt && nv(F.amt) !== null && !(l.amt >= nv(F.amt))) return false;
+const eq = ['measure', 'pg', 'hq', 'buf', 'lob', 'fac', 'dest'];
+for (let i = 0; i < eq.length; i++) { if (F[eq[i]] && l[eq[i]] !== F[eq[i]]) return false; }
+return true;
+};
+const allLeaves = (n) => n.leaves.filter(passes).concat.apply(n.leaves.filter(passes), Object.keys(n.kids).map((k) => allLeaves(n.kids[k])));
+const nodeInfo = (n) => {
+const ls = allLeaves(n).map(leafInfo);
+const uni = (f) => { const v = ls.map((x) => x[f]); return v.length && v.every((x) => x === v[0]) ? v[0] : ''; };
+const meas = ls.filter((x) => x.rec).map((x) => x.measure).filter((x, i, a) => a.indexOf(x) === i);
+return { name: n.name, code: n.code, mn: n.mn, parent: parentStr(n.parent), bal: ls.reduce((a, x) => a + x.bal, 0), hasBal: ls.some((x) => x.hasBal), rec: ls.reduce((a, x) => a + x.rec, 0), amt: ls.reduce((a, x) => a + x.amt, 0), single: meas.length === 1, measure: meas.length === 1 ? meas[0] : '', pg: uni('pg'), lob: uni('lob'), hq: uni('hq'), buf: uni('buf'), fac: uni('fac'), dest: uni('dest') };
+};
+const isOpen = (k) => (S.open && S.open[k] !== undefined) ? S.open[k] : (active ? true : k.indexOf('/') < 0);
+const sf = S.sf || null, sd = S.sd || 'asc';
+const val = (it, f) => it.node ? (f === 'label' ? it.node.name : it.node[f]) : (f === 'label' ? it.leaf.name : it.leaf[f]);
+const cmp = (a, b) => { if (!sf) return 0; let x = val(a, sf), y = val(b, sf); const num = typeof x === 'number' && typeof y === 'number'; if (!num) { x = low(x); y = low(y); } if (x === y) return 0; return (x < y ? -1 : 1) * (sd === 'asc' ? 1 : -1); };
+const money = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const DASH = '\u2013';
+const rows = [];
+const cell = (t, al, dim) => ({ t: t, sx: 'border-right:1px solid #e6e9ee;border-bottom:1px solid #eef0f3;padding:2px 10px;font-size:11px;min-height:32px;display:flex;align-items:center;justify-content:' + (al === 'r' ? 'flex-end' : 'flex-start') + ';font-variant-numeric:tabular-nums;color:' + (dim ? '#8a95a5' : '#1a2942') + ';' });
+const FIELDS = [['code', null, null], ['mn', 'mn', null], ['pg', 'pg', 'dl-pg'], ['parent', null, null], ['rec', null, null], ['measure', null, null], ['amt', null, null], ['hq', 'hq', 'dl-hq'], ['buf', 'buf', 'dl-yn'], ['lob', 'lob', 'dl-lob'], ['fac', 'fac', 'dl-fac'], ['dest', 'dest', 'dl-dest']];
+const rowCells = (v, dim, bold, leafKey) => {
+if (pos) { return [v.mn, String(v.code), v.hasBal ? money(v.bal) : DASH].map((t, i) => { const c = Object.assign(cell(t, i === 2 ? 'r' : 'l', dim), { isEdit: false, isAct: false, isPlain: true, list: '', aria: '', set: () => {}, inStyle: '' }); if (bold) c.sx += 'font-weight:600;'; return c; }); }
+const plain = [String(v.code), v.mn, v.pg || DASH, v.parent || DASH, v.rec ? String(v.rec) : DASH, v.measure, v.rec ? (v.single === false ? DASH : money(v.amt)) : DASH, v.hq, v.buf, v.lob, v.fac, v.dest];
+const out = FIELDS.map((f, i) => {
+const al = (i === 4 || i === 6) ? 'r' : 'l';
+const c = Object.assign(cell(plain[i], al, dim), { isEdit: false, isAct: false, isPlain: true, list: '', aria: '', set: () => {}, inStyle: '' });
+if (bold) c.sx += 'font-weight:600;';
+if (editable && leafKey && f[1] && !RM[leafKey]) {
+const ch = ED[leafKey] && ED[leafKey][f[1]] !== undefined;
+c.isEdit = true; c.isPlain = false; c.list = f[2]; c.aria = 'Edit ' + v.name + ' ' + f[1];
+c.inStyle = 'width:100%;box-sizing:border-box;border:1px solid ' + (ch ? '#d9b45a' : '#d5dae1') + ';border-radius:4px;padding:4px 6px;min-height:28px;font-size:11px;background:' + (ch ? '#fff8e8' : '#fff') + ';color:#1a2942';
+c.set = (e) => { const o = Object.assign({}, S.ed || {}); o[leafKey] = Object.assign({}, o[leafKey] || {}, { [f[1]]: e.target.value }); this.setState({ ed: o }); };
+}
+if (RM[leafKey]) c.sx += 'text-decoration:line-through;color:#8a95a5;';
+return c;
+});
+if (editable) {
+const a = Object.assign(cell('', 'l', false), { isEdit: false, isAct: !!leafKey, isPlain: !leafKey, list: '', aria: '', inStyle: '', set: () => {} });
+if (leafKey) { a.t = RM[leafKey] ? 'Restore' : 'Remove'; a.pick = () => { const o = Object.assign({}, S.rm || {}); o[leafKey] = !o[leafKey]; this.setState({ rm: o }); }; }
+else a.pick = () => {};
+out.push(a);
+}
+return out;
+};
+const walk = (n, d) => {
+const kids = orderedKids(n).filter((k) => allLeaves(k).length > 0);
+const ks = sf ? kids.map((k) => ({ node: nodeInfo(k), raw: k })).sort(cmp).map((x) => x.raw) : kids;
+ks.forEach((k) => {
+const ni = nodeInfo(k), open = isOpen(k.key);
+rows.push({ isNode: true, isLeaf: false, open: open, rot: open ? 90 : 0, label: k.name, toggleLabel: (open ? 'Collapse ' : 'Expand ') + k.name, toggle: () => { const o = Object.assign({}, S.open || {}); o[k.key] = !open; this.setState({ open: o }); }, pad: 6 + d * 18, fw: 600, color: '#1a2942', cells: rowCells(ni, false, true, null) });
+if (open) walk(k, d + 1);
+});
+const ls = n.leaves.filter(passes).map((l) => ({ leaf: leafInfo(l) }));
+(sf ? ls.sort(cmp) : ls.sort((a, b) => a.leaf.code - b.leaf.code)).forEach((it) => {
+const l = it.leaf, dim = !l.rec;
+rows.push({ isNode: false, isLeaf: true, open: false, rot: 0, label: l.name, toggleLabel: '', toggle: () => {}, pad: 6 + d * 18, fw: 400, color: dim ? '#8a95a5' : '#1a2942', cells: rowCells(l, dim, false, l.mn) });
+});
+};
+walk(root, 0);
+const COLS = pos ? [['label', 'Title', 'minmax(300px, 2fr)', 'l'], ['mn', 'Mnemonic', 'minmax(220px, 1.5fr)', 'l'], ['code', 'Acc #', 'minmax(110px, 0.6fr)', 'l'], ['bal', 'Current Balance ($M)', 'minmax(170px, 1fr)', 'r']] : [['label', 'Title', '300px', 'l'], ['code', 'Acc #', '90px', 'l'], ['mn', 'Mnemonic', '190px', 'l'], ['pg', 'Product Group', '190px', 'l'], ['parent', 'Parent Account', '220px', 'l'], ['rec', 'Records', '90px', 'r'], ['measure', 'Measure', '110px', 'l'], ['amt', '$M loaded', '110px', 'r'], ['hq', 'HQLA level', '100px', 'l'], ['buf', 'In the buffer', '110px', 'l'], ['lob', 'Line of business', '130px', 'l'], ['fac', 'Facility type', '110px', 'l'], ['dest', 'Release destination', '150px', 'l']].concat(editable ? [['act', 'Actions', '90px', 'l']] : []);
+const heads = COLS.map((c, i) => {
+const on = sf === c[0];
+return { label: c[1], aria: on ? (sd === 'asc' ? 'ascending' : 'descending') : 'none', ind: on ? (sd === 'asc' ? '\u25b2' : '\u25bc') : '', indStyle: 'font-size:9px;margin-left:6px;color:#1a2942',
+pick: () => { if (c[0] === 'act') return; if (sf !== c[0]) this.setState({ sf: c[0], sd: 'asc' }); else if (sd === 'asc') this.setState({ sd: 'desc' }); else this.setState({ sf: null, sd: 'asc' }); },
+btn: 'background:none;border:0;padding:0;min-height:34px;font-size:11px;font-weight:600;color:#1a2942;display:inline-flex;align-items:center;' + (c[3] === 'r' ? 'margin-left:auto;' : ''),
+sx: 'border-right:1px solid #e6e9ee;border-bottom:1px solid #e6e9ee;padding:2px 10px;display:flex;align-items:center;' + (i === 0 ? 'position:sticky;left:0;z-index:2;background:#fafbfc;' : '') };
+});
+const shown = allLeaves(root);
+const total = shown.reduce((a, k) => a + (AGG[k] ? AGG[k][0] : 0), 0);
+const setAll = (on) => { const o = {}; const w = (n) => Object.keys(n.kids).forEach((k) => { o[n.kids[k].key] = on; w(n.kids[k]); }); w(root); this.setState({ open: o }); };
+
+const subTabs = (inRun ? [['positions', 'Positions'], ['accounts', 'Accounts'], ['attributes', 'Attributes']] : [['accounts', 'Accounts'], ['attributes', 'Attributes']]).map((t) => ({ label: t[1], on: tab === t[0], pick: () => this.setState({ ct: t[0] }),
+style: 'background:none;border:0;border-bottom:2px solid ' + (tab === t[0] ? '#1a2942' : 'transparent') + ';margin-bottom:-1px;padding:14px 0 11px;min-height:44px;font-size:12px;color:' + (tab === t[0] ? '#1a2942' : '#4a5a70') + ';' + (tab === t[0] ? 'font-weight:700;' : '') }));
+const chip = (t, sys) => ({ t: t, isChip: true, isText: false, chipStyle: 'font-size:10px;font-weight:600;border-radius:4px;padding:2px 8px;' + (sys ? 'background:#e8eaee;color:#3a4a60;' : 'background:#1a2942;color:#fff;') });
+const tx = (t) => ({ t: t, isChip: false, isText: true, chipStyle: '' });
+const attrRows = [['Line of business', 'Custom', 'All leaves', 'Treasury, Commercial, Consumer, Retail, Corporate', 'Yes'], ['Facility type', 'System', 'Commitments', 'Credit, Liquidity', 'Yes'], ['Release destination', 'System', 'Secured funding', 'Any capacity or securities leaf', 'No'], ['HQLA level', 'System', 'Securities, cash', 'Level 1, Level 2A, Level 2B, Non-HQLA', 'Yes'], ['In the buffer', 'System', 'Securities, cash', 'Yes, No', 'Yes']].map((r) => ({ cells: [tx(r[0]), chip(r[1], r[1] === 'System'), tx(r[2]), tx(r[3]), tx(r[4])] }));
+return { chartVer: '', rows: rows, heads: heads, grid: COLS.map((c) => c[2]).join(' '), minW: pos ? 800 : (editable ? 2100 : 2000), editable: editable, changeCount: Object.keys(ED).reduce((a, k) => a + Object.keys(ED[k]).length, 0) + Object.keys(RM).filter((k) => RM[k]).length,
+subTabs: subTabs, showTabs: !inRun, showAccounts: tab === 'accounts', showTable: tab !== 'attributes', showFull: !pos, showPos: pos, showAttrs: tab === 'attributes',
+attrHeads: ['Attribute', 'Type', 'Applies To', 'Values', 'Required'].map((t) => ({ t: t })), attrRows: attrRows,
+summary: pos ? ('Current balances for ' + shown.filter((k) => AGG[k] && BALM.indexOf(AGG[k][2]) >= 0).length + ' accounts, in $M. Undrawn, notional and lendable amounts are not balances, so they show a dash.') : active ? ('Showing ' + shown.length + ' of ' + COA.length + ' accounts that match the filters, with ' + total + ' records loaded. Groups stay open while filtering.') : (total + ' records loaded across ' + Object.keys(AGG).length + ' of ' + COA.length + ' accounts. Accounts with no data stay in the tree, grayed out.'),
+hasFilters: active, empty: shown.length === 0, clearFilters: () => this.setState({ fl: {} }),
+fv: ['label', 'code', 'mn', 'pg', 'parent', 'rec', 'measure', 'amt', 'hq', 'buf', 'lob', 'fac', 'dest', 'bal'].reduce((o, k) => { o[k] = F[k] || ''; return o; }, {}),
+fs: ['label', 'code', 'mn', 'pg', 'parent', 'rec', 'measure', 'amt', 'hq', 'buf', 'lob', 'fac', 'dest', 'bal'].reduce((o, k) => { o[k] = (e) => this.setState({ fl: Object.assign({}, S.fl || {}, { [k]: e.target.value }) }); return o; }, {}),
+fcell: 'border-right:1px solid #e6e9ee;border-bottom:1px solid #e6e9ee;padding:5px 6px;display:flex;align-items:center;background:#fff;', fcellFirst: 'position:sticky;left:0;z-index:2;border-right:1px solid #e6e9ee;border-bottom:1px solid #e6e9ee;padding:5px 6px;display:flex;align-items:center;background:#fff;',
+expandAll: () => setAll(true), collapseAll: () => setAll(false) };
+}
+renderVals() {
+const P = this.props || {}, S = this.state || {};
+const ver = S.ver || P.version || 'V3';
+const ctx = P.ctx || 'settings';
+const picker = P.versionPicker === undefined ? true : !!P.versionPicker;
+const editable = ver === 'V4';
+const coa = this.coaModel(S, ver, ctx);
+const META = {
+V4: { pill: 'Draft', kind: 'draft', label: 'Editing draft \u00b7 Version 4', meta: 'Started from Version 3 \u00b7 Not yet submitted for review' },
+V3: { pill: 'Production', kind: 'prod', label: 'Version 3 09.2026', meta: 'In production \u00b7 Used by every run since 09.2026' },
+V2: { pill: 'Superseded', kind: 'sup', label: 'Version 2 05.2026', meta: 'Replaced by Version 3 \u00b7 Kept for historical runs' }
+};
+const PILL = { draft: 'background:#fdf0d5;color:#7a4b00;', prod: 'background:#e3f1e9;color:#1f5c3d;', sup: 'background:#e8eaee;color:#3a4a60;' };
+const m = META[ver];
+const head = { label: m.label, pill: m.pill, meta: m.meta, mode: editable ? 'Editable' : 'View only', modeStyle: 'font-size:11px;border-radius:10px;padding:2px 10px;' + (editable ? 'background:#e8f1fa;color:#1f4f75;' : 'background:#eef0f3;color:#6b7686;'), pillStyle: 'font-size:11px;font-weight:600;border-radius:10px;padding:2px 10px;' + PILL[m.kind] };
+const bOut = 'background:#fff;border:1px solid #d5dae1;color:#1a2942;', bSave = 'background:#8592a4;border:1px solid #8592a4;color:#fff;';
+const bs = (x) => 'border-radius:5px;padding:6px 12px;min-height:36px;font-size:11px;' + x;
+let ACT = [];
+if (ctx !== 'run') { if (ver === 'V4') ACT = [['Exit', bOut], ['Discard draft', bOut, () => this.setState({ ed: {}, rm: {} })], ['Save draft', bSave]]; else if (ver === 'V3') ACT = [['Create draft from Version 3', bOut]]; }
+const actions = ACT.map((a) => ({ label: a[0], style: bs(a[1]), pick: a[2] || (() => {}) }));
+const n = coa.changeCount;
+return {
+coa: coa, head: head, actions: actions, ver: ver, pickerLocked: !picker, setVer: (e) => this.setState({ ver: e.target.value }),
+hasBanner: editable, banner: n ? n + ' change' + (n === 1 ? '' : 's') + ' compared with Version 3. Changed cells are tinted. Removed accounts are struck through until you restore them.' : 'No changes yet. Edit any attribute on a leaf account. Changes are counted against Version 3.',
+showFrame: !P.embedded, pageTitle: P.embedded ? 'Chart of accounts' : 'Assumption Library | Chart of Accounts',
+outerStyle: P.embedded ? "width:100%;box-sizing:border-box;display:flex;background:#fff;font-family:'Source Sans 3',system-ui,sans-serif;color:#1a2942;font-size:12px" : "width:1216px;min-height:940px;box-sizing:border-box;display:flex;border:1px solid #d9dde3;border-radius:12px;overflow:hidden;background:#fff;font-family:'Source Sans 3',system-ui,sans-serif;color:#1a2942;font-size:12px"
+};
+}
+}
+</script>
+</body>
+</html>

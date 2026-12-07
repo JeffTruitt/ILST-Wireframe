@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Comparison</title>
+<script src="./support.js"></script>
+<script src="./vendor/highcharts.js"></script>
+<link rel="stylesheet" href="app.css">
+<script src="./app.js" defer></script>
+<link rel="stylesheet" href="ds/empyrean-explorer/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+button:disabled{cursor:not-allowed}
+button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
+input:focus-visible,select:focus-visible{outline:2px solid #2f6690;outline-offset:1px}
+</style>
+</helmet>
+<div style="width: 1216px; min-height: 1400px; box-sizing: border-box; display: flex; border: 1px solid #d9dde3; border-radius: 12px; overflow: hidden; background: #fff; font-family: 'Source Sans 3', system-ui, sans-serif; color: #1a2942; font-size: 12px">
+<div style="width: 190px; flex: none; background: #2d3e50; color: #e6ebf1; display: flex; flex-direction: column">
+<div style="padding: 18px 14px 6px; display: flex; align-items: center; justify-content: space-between">
+<svg width="46" height="28" viewBox="0 0 46 28" aria-label="Empyrean Solutions" role="img"><path d="M2 26V14M8 26V8M14 26V3M20 26V10M26 26V5M32 26V12M38 26V9M44 26V16" stroke="#fff" stroke-width="3.2" fill="none"></path></svg>
+<span style="width: 12px; height: 12px; border: 1.5px solid #c3ccd6; border-radius: 50%; display: inline-block" aria-hidden="true"></span>
+</div>
+<div style="padding: 10px 14px 14px; font-size: 9px; letter-spacing: 0.08em; color: #aeb9c6">ILST</div>
+<div style="padding: 10px 14px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 2px; display: inline-block"></span>Workspace<span style="margin-left: auto; font-size: 9px">&#708;</span></div>
+<div style="background: #263545">
+<div style="padding: 10px 14px 10px 30px; display: flex; gap: 8px; align-items: center; background: #3a4c5f; font-weight: 600; color: #fff"><span style="width: 10px; height: 10px; border: 1.5px solid #fff; border-radius: 2px; display: inline-block"></span>Projects</div>
+<div style="padding: 10px 14px 10px 30px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 50%; display: inline-block"></span>Market data</div>
+</div>
+<div style="padding: 10px 14px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 2px; display: inline-block"></span>Assumption Library<span style="margin-left: auto; font-size: 9px">&#709;</span></div>
+<div style="padding: 10px 14px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 50%; display: inline-block"></span>Governance<span style="margin-left: auto; font-size: 9px">&#709;</span></div>
+<div style="margin-top: auto; border-top: 1px solid #3d4f62; padding: 14px; display: flex; gap: 8px; align-items: center">
+<span style="width: 18px; height: 18px; border-radius: 50%; background: #d9803a; color: #fff; font-size: 8px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">EC</span>Eoin Cronin<span style="margin-left: auto; font-size: 9px">&#709;</span>
+</div>
+</div>
+
+
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<div style="padding: 16px 24px; border-bottom: 1px solid #eceef1; font-size: 12px; color: #4a5a70; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<span>Projects / {{ m.crumbA }} / <b style="color: #1a2942">Comparison with {{ m.nameB }}</b></span>
+<sc-if value="{{ m.isWi }}" hint-placeholder-val="{{ true }}"><span style="color: #1f5c3d">Your changes are saved to {{ m.nameB }}</span></sc-if>
+</div>
+
+<div style="padding: 20px 24px 0; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
+<h1 style="margin: 0; font-size: 18px; font-weight: 700">Comparison | {{ m.title }}</h1>
+<span style="{{ m.pillStyle }}">{{ m.pill }}</span>
+</div>
+<div style="font-size: 11px; color: #4a5a70">{{ m.sub }}</div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap">
+<button type="button" style="background: #fff; border: 1px solid #d5dae1; border-radius: 5px; padding: 6px 12px; min-height: 36px; font-size: 11px; color: #1a2942">Save snapshot</button>
+<sc-if value="{{ m.isWi }}" hint-placeholder-val="{{ true }}"><button type="button" style="background: #1a2942; border: 1px solid #1a2942; border-radius: 5px; padding: 6px 12px; min-height: 36px; font-size: 11px; color: #fff">Promote to draft</button></sc-if>
+</div>
+</div>
+
+<div style="margin: 16px 24px 0; display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); align-items: stretch">
+<div style="position: relative; border: 1px solid #d5dae1; border-radius: 8px; padding: 12px 52px 12px 14px; background: #fff">
+<div style="font-size: 10px; color: #4a5a70; letter-spacing: 0.06em; text-transform: uppercase">{{ m.a.kind }}</div>
+<div style="font-size: 14px; font-weight: 600; margin-top: 2px">{{ m.a.name }}</div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 2px">{{ m.a.meta }}</div>
+<button type="button" aria-label="{{ m.a.open }}" title="{{ m.a.open }}" style="position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 1px solid #d5dae1; border-radius: 6px; background: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8 2h4v4M12 2L6.5 7.5M10.5 8v3.5a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1H6" fill="none" stroke="#1a2942" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+<div style="display: flex; align-items: center; justify-content: center; font-size: 11px; color: #4a5a70">vs</div>
+<div style="{{ m.b.style }}">
+<div style="font-size: 10px; color: #4a5a70; letter-spacing: 0.06em; text-transform: uppercase">{{ m.b.kind }}</div>
+<div style="font-size: 14px; font-weight: 600; margin-top: 2px">{{ m.b.name }}</div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 2px">{{ m.b.meta }}</div>
+<button type="button" aria-label="{{ m.b.open }}" title="{{ m.b.open }}" style="position: absolute; top: 8px; right: 8px; width: 32px; height: 32px; border: 1px solid #d5dae1; border-radius: 6px; background: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M8 2h4v4M12 2L6.5 7.5M10.5 8v3.5a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1H6" fill="none" stroke="#1a2942" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path></svg></button>
+</div>
+</div>
+<div style="margin: 8px 24px 0; font-size: 11px; color: #4a5a70">This comparison is a child of both. Open it from either one. It shows only what differs.</div>
+
+<div role="tablist" aria-label="Comparison sections" style="margin: 16px 24px 0; border-bottom: 1px solid #e2e5ea; display: flex; gap: 28px">
+<sc-for list="{{ m.tabs }}" as="t" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{ t.on }}" onClick="{{ t.pick }}" style="{{ t.style }}">{{ t.label }}</button>
+</sc-for>
+</div>
+
+<sc-if value="{{ m.tabChanges }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
+<div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="font-size: 14px; font-weight: 600">Changes</span><span style="font-size: 11px; background: #eef0f3; color: #3a4a60; border-radius: 4px; padding: 2px 8px">Idiosyncratic &middot; sizes the buffer</span></div>
+<div style="margin-top: 10px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="width: 110px; font-size: 11px; color: #4a5a70">Quick add &middot; <b style="color: #b3560f">Stress</b></span>
+<sc-for list="{{ m.stress }}" as="q" hint-placeholder-count="5"><button type="button" disabled="{{ q.used }}" onClick="{{ q.add }}" style="{{ q.style }}">{{ q.label }}</button></sc-for></div>
+<div style="margin-top: 8px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="width: 110px; font-size: 11px; color: #4a5a70">Quick add &middot; <b style="color: #1f5c3d">Relief</b></span>
+<sc-for list="{{ m.relief }}" as="q" hint-placeholder-count="2"><button type="button" disabled="{{ q.used }}" onClick="{{ q.add }}" style="{{ q.style }}">{{ q.label }}</button></sc-for></div>
+
+<div style="margin-top: 12px; border: 1px solid #e6e9ee; border-radius: 4px; overflow-x: auto">
+<div role="table" aria-label="Changes" style="min-width: 900px">
+<div role="row" style="display: grid; grid-template-columns: 36px 150px 170px minmax(0, 1fr) 90px 150px 90px; background: #f7f8fa; border-bottom: 1px solid #e6e9ee">
+<sc-for list="{{ m.chHeads }}" as="h" hint-placeholder-count="7"><div role="columnheader" style="padding: 9px 10px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #3a4a60">{{ h.t }}</div></sc-for>
+</div>
+<sc-for list="{{ m.chRows }}" as="r" hint-placeholder-count="2">
+<div role="row" style="display: grid; grid-template-columns: 36px 150px 170px minmax(0, 1fr) 90px 150px 90px; border-bottom: 1px solid #eceef1; align-items: center">
+<div role="cell" style="padding: 9px 10px; font-size: 11px">{{ r.n }}</div>
+<div role="cell" style="padding: 9px 10px; font-size: 11px">{{ r.table }}</div>
+<div role="cell" style="padding: 9px 10px; font-size: 11px">{{ r.leaf }}</div>
+<div role="cell" style="padding: 9px 10px; font-size: 11px">{{ r.change }}</div>
+<div role="cell" style="padding: 9px 10px"><span style="{{ r.effStyle }}">{{ r.effect }}</span></div>
+<div role="cell" style="padding: 9px 10px"><span style="{{ r.recStyle }}">{{ r.recalc }}</span></div>
+<div role="cell" style="padding: 4px 10px"><button type="button" onClick="{{ r.remove }}" style="background: none; border: 0; min-height: 28px; font-size: 11px; color: #1f4f75; text-decoration: underline">Remove</button></div>
+</div>
+</sc-for>
+<sc-if value="{{ m.noChanges }}" hint-placeholder-val="{{ false }}"><div style="padding: 10px; font-size: 11px; color: #4a5a70">No changes yet. Use a quick add or add one below.</div></sc-if>
+<div role="row" style="display: grid; grid-template-columns: 36px 150px 170px minmax(0, 1fr) 90px 150px 90px; align-items: center; background: #fff">
+<div role="cell" style="padding: 8px 10px"></div>
+<div role="cell" style="padding: 8px 10px"><select aria-label="Table" value="{{ m.nf.table }}" onChange="{{ m.nf.setTable }}" style="width: 100%; border: 1px solid #d5dae1; border-radius: 6px; padding: 6px 8px; min-height: 36px; font-size: 11px; background: #fff; color: #1a2942"><option>Runoff</option><option>Haircut</option><option>Pledgeable share</option><option>Deposit beta</option></select></div>
+<div role="cell" style="padding: 8px 10px"><select aria-label="Leaf" value="{{ m.nf.leaf }}" onChange="{{ m.nf.setLeaf }}" style="width: 100%; border: 1px solid #d5dae1; border-radius: 6px; padding: 6px 8px; min-height: 36px; font-size: 11px; background: #fff; color: #1a2942"><option>All leaves</option><option>DEP_RET_UNINS</option><option>DEP_COM_UNINS</option><option>SEC_MBS</option></select></div>
+<div role="cell" style="padding: 8px 10px; display: flex; gap: 8px; align-items: center"><span style="font-size: 11px; color: #3a4a60">&times; multiply</span><input type="text" inputmode="decimal" aria-label="Multiply by" value="{{ m.nf.val }}" onChange="{{ m.nf.setVal }}" style="width: 80px; text-align: right; border: 1px solid #d5dae1; border-radius: 6px; padding: 6px 8px; min-height: 36px; font-size: 11px; background: #fff; color: #1a2942"></div>
+<div role="cell" style="padding: 8px 10px"><span style="{{ m.nf.effStyle }}">{{ m.nf.effect }}</span></div>
+<div role="cell" style="padding: 8px 10px"><span style="font-size: 11px; font-weight: 600; border-radius: 10px; padding: 2px 10px; background: #e3f1e9; color: #1f5c3d">Instant</span></div>
+<div role="cell" style="padding: 8px 10px"><button type="button" onClick="{{ m.nf.add }}" style="background: #1a2942; border: 1px solid #1a2942; border-radius: 5px; padding: 6px 14px; min-height: 36px; font-size: 11px; color: #fff">Add</button></div>
+</div>
+</div>
+</div>
+<div style="margin-top: 10px; background: #e3f1e9; border: 1px solid #c4e1d1; border-radius: 6px; padding: 9px 14px; font-size: 11px; color: #1f5c3d">{{ m.syncNote }}</div>
+<div style="margin-top: 10px; font-size: 11px; color: #4a5a70">{{ m.headline }} <span style="color: #1f4f75">See the Compare tab for the tables and the chart.</span></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ m.tabCompare }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px">
+<div style="border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
+<div style="font-size: 14px; font-weight: 600">{{ m.sumTitle }}</div>
+<div role="table" aria-label="Comparison summary" style="margin-top: 10px; border: 1px solid #e6e9ee; border-radius: 4px">
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); background: #f7f8fa; border-bottom: 1px solid #e6e9ee">
+<sc-for list="{{ m.sumHeads }}" as="h" hint-placeholder-count="4"><div role="columnheader" style="padding: 9px 10px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #3a4a60; text-align: {{ h.al }}">{{ h.t }}</div></sc-for>
+</div>
+<sc-for list="{{ m.sumRows }}" as="r" hint-placeholder-count="6">
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); border-bottom: 1px solid #eceef1; align-items: center">
+<div role="cell" style="padding: 9px 10px; font-size: 11px">{{ r.l }}</div>
+<div role="cell" style="padding: 9px 10px; font-size: 11px; text-align: right; font-variant-numeric: tabular-nums">{{ r.a }}</div>
+<div role="cell" style="padding: 9px 10px; font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600">{{ r.b }}<span style="{{ r.chipStyle }}">{{ r.chip }}</span></div>
+<div role="cell" style="padding: 9px 10px; font-size: 11px; text-align: right; font-variant-numeric: tabular-nums">{{ r.d }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
+<div style="font-size: 14px; font-weight: 600">By horizon</div>
+<div role="table" aria-label="By horizon" style="margin-top: 10px; border: 1px solid #e6e9ee; border-radius: 4px">
+<div role="row" style="display: grid; grid-template-columns: 78px repeat(6, minmax(0, 1fr)); background: #f7f8fa; border-bottom: 1px solid #e6e9ee">
+<div role="columnheader" style="padding: 9px 8px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #3a4a60">Ratio</div>
+<sc-for list="{{ m.hz }}" as="h" hint-placeholder-count="6"><div role="columnheader" style="padding: 9px 4px; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: #3a4a60; text-align: right">{{ h }}</div></sc-for>
+</div>
+<div role="row" style="display: grid; grid-template-columns: 78px repeat(6, minmax(0, 1fr)); border-bottom: 1px solid #eceef1; align-items: center">
+<div role="cell" style="padding: 9px 8px; font-size: 11px">{{ m.aShort }}</div>
+<sc-for list="{{ m.hzA }}" as="v" hint-placeholder-count="6"><div role="cell" style="padding: 9px 4px; font-size: 11px; text-align: right; font-variant-numeric: tabular-nums">{{ v }}</div></sc-for>
+</div>
+<div role="row" style="display: grid; grid-template-columns: 78px repeat(6, minmax(0, 1fr)); border-bottom: 1px solid #eceef1; align-items: center">
+<div role="cell" style="padding: 9px 8px; font-size: 11px; color: #6d3fc0">{{ m.bShort }}</div>
+<sc-for list="{{ m.hzB }}" as="v" hint-placeholder-count="6"><div role="cell" style="padding: 9px 4px; font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; color: #6d3fc0">{{ v.t }}</div></sc-for>
+</div>
+<div role="row" style="display: grid; grid-template-columns: 78px repeat(6, minmax(0, 1fr)); align-items: center">
+<div role="cell" style="padding: 9px 8px"></div>
+<sc-for list="{{ m.hzB }}" as="v" hint-placeholder-count="6"><div role="cell" style="padding: 9px 4px; text-align: right"><span style="{{ v.chipStyle }}">{{ v.chip }}</span></div></sc-for>
+</div>
+</div>
+<div style="margin-top: 10px; font-size: 11px; color: #4a5a70">Limits: breach below the lower line, trigger below the upper line.</div>
+</div>
+</div>
+
+<div style="border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
+<div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 11px; color: #3a4a60; margin-bottom: 6px">
+<span><span style="display: inline-block; width: 18px; height: 3px; background: #1f9d55; vertical-align: middle; margin-right: 6px"></span>Cumulative resources ({{ m.bShort }})</span>
+<span><span style="display: inline-block; width: 18px; height: 3px; background: #d64545; vertical-align: middle; margin-right: 6px"></span>Net outflows ({{ m.aShort }})</span>
+<span><span style="display: inline-block; width: 18px; height: 0; border-top: 3px dashed #6d3fc0; vertical-align: middle; margin-right: 6px"></span>Net outflows ({{ m.bShort }})</span>
+</div>
+<svg role="img" aria-label="Cumulative resources against net outflows by horizon, $M, axis from 0" viewBox="0 0 1100 290" style="width: 100%; height: auto; display: block">
+<g stroke="#e6e9ee" stroke-width="1"><line x1="70" y1="20" x2="1070" y2="20"></line><line x1="70" y1="75" x2="1070" y2="75"></line><line x1="70" y1="130" x2="1070" y2="130"></line><line x1="70" y1="185" x2="1070" y2="185"></line></g>
+<line x1="70" y1="240" x2="1070" y2="240" stroke="#8a95a5" stroke-width="1"></line>
+<g font-size="11" fill="#4a5a70" text-anchor="end"><text x="62" y="244">0</text><text x="62" y="189">1,100</text><text x="62" y="134">2,200</text><text x="62" y="79">3,300</text><text x="62" y="24">4,400</text></g>
+<g font-size="11" fill="#4a5a70" text-anchor="middle"><text x="70" y="262">Overnight</text><text x="270" y="262">7-day</text><text x="470" y="262">30-day</text><text x="670" y="262">90-day</text><text x="870" y="262">180-day</text><text x="1070" y="262">1-year</text></g>
+<polygon points="{{ m.chart.area }}" fill="#1f9d55" fill-opacity="0.10"></polygon>
+<polyline points="{{ m.chart.res }}" fill="none" stroke="#1f9d55" stroke-width="2.5"></polyline>
+<polyline points="{{ m.chart.outA }}" fill="none" stroke="#d64545" stroke-width="2.5"></polyline>
+<polyline points="{{ m.chart.outB }}" fill="none" stroke="#6d3fc0" stroke-width="2.5" stroke-dasharray="7 5"></polyline>
+</svg>
+<div style="font-size: 10px; color: #4a5a70">$M. The vertical axis starts at 0.</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ m.tabAssump }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 24px 24px">
+<div style="background: #eaf3fd; border: 1px solid #d6e6f8; border-radius: 6px; padding: 10px 14px; font-size: 11px; color: #1d4f91">{{ m.assumpNote }}</div>
+<sc-if value="{{ m.hasUnmapped }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 10px; background: #fff8e8; border: 1px solid #f0dca8; border-radius: 6px; padding: 9px 14px; font-size: 11px; color: #7a4b00">{{ m.unmapped }}</div></sc-if>
+<div style="margin-top: 14px; border: 1px solid #eceef1; border-radius: 8px; overflow: hidden">
+<dc-import name="AssumptionViewer" version="{{ m.asVer }}" ctx="run" compare="{{ m.yes }}" changes="{{ m.chJson }}" wi-name="{{ m.nameB }}" version-picker="{{ m.no }}" embedded="{{ m.yes }}" hint-size="1100px,900px"></dc-import>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ m.tabPos }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 24px 24px">
+<div style="background: #eaf3fd; border: 1px solid #d6e6f8; border-radius: 6px; padding: 10px 14px; font-size: 11px; color: #1d4f91">4 of 34 positions differ between the two runs. Only differences are shown.</div>
+<div style="margin-top: 14px; border: 1px solid #e6e9ee; border-radius: 4px; overflow-x: auto">
+<div role="table" aria-label="Position changes" style="min-width: 760px">
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) 130px 130px 130px; background: #f7f8fa; border-bottom: 1px solid #e6e9ee">
+<sc-for list="{{ m.posHeads }}" as="h" hint-placeholder-count="4"><div role="columnheader" style="padding: 9px 10px; font-size: 11px; color: #3a4a60; text-align: {{ h.al }}">{{ h.t }}</div></sc-for>
+</div>
+<sc-for list="{{ m.posRows }}" as="r" hint-placeholder-count="4">
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1.6fr) 130px 130px 130px; border-bottom: 1px solid #eceef1">
+<div role="cell" style="padding: 9px 10px; font-size: 11px">{{ r.n }}</div>
+<div role="cell" style="padding: 9px 10px; font-size: 11px; text-align: right; color: #6b7686; font-variant-numeric: tabular-nums">{{ r.a }}</div>
+<div role="cell" style="padding: 9px 10px; font-size: 11px; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums">{{ r.b }}</div>
+<div role="cell" style="padding: 9px 10px; font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; color: #1f4f75">{{ r.d }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":null,"default":"whatif"},"$preview":{"width":1216,"height":1500}}'>
+class Component extends DCLogic {
+QA() {
+return {
+stress: [
+{ id: 's1', label: 'Deposit run +25%', table: 'Deposit runoff', leaf: 'All leaves', change: '\u00d7 multiply 1.25', was: '14.0%', now: '17.5%', delta: '+3.5', ow: [1.12, 1.15, 1.14, 1.12, 1.1, 1.08], rs: [1, 1, 1, 1, 1, 1], rec: 'Instant', ap: { table: 'Deposit runoff', leaf: '*', scn: 'Idiosyncratic', op: 'mul', v: 1.25 } },
+{ id: 's2', label: 'LTWC: no CD renewals', table: 'CD renewal', leaf: 'All leaves', change: '= set 0%', was: '60.0%', now: '0.0%', delta: '-60.0', ow: [1, 1.02, 1.05, 1.09, 1.12, 1.14], rs: [1, 1, 1, 1, 1, 1], rec: 'Recalculates' },
+{ id: 's3', label: '3-notch downgrade', table: 'Downgrade collateral', leaf: 'All leaves', change: '= set 3 notches', was: '0 notches', now: '3 notches', delta: '+3', ow: [1.03, 1.04, 1.04, 1.04, 1.04, 1.04], rs: [1, 1, 1, 1, 1, 1], rec: 'Instant' },
+{ id: 's4', label: 'Haircuts +5 pts', table: 'Haircut', leaf: 'All leaves', change: '+ add 5 pts', was: '3.0%', now: '8.0%', delta: '+5.0', ow: [1, 1, 1, 1, 1, 1], rs: [0.98, 0.97, 0.96, 0.95, 0.95, 0.95], rec: 'Instant', ap: { table: 'Haircut', leaf: '*', scn: '*', op: 'add', v: 5 } },
+{ id: 's5', label: 'FHLB capacity 14 days later', table: 'Release day', leaf: 'CAP_FHLB', change: '+ add 14 days', was: 'D1', now: 'D15', delta: '+14', ow: [1, 1, 1, 1, 1, 1], rs: [1, 1, 0.93, 0.97, 1, 1], rec: 'Recalculates' }
+],
+relief: [
+{ id: 'r1', label: 'Retail runoff off (operational outage)', table: 'Deposit runoff', leaf: 'DEP_RET_UNINS', change: '= set 0%', was: '14.0%', now: '0.0%', delta: '-14.0', ow: [0.97, 0.95, 0.93, 0.92, 0.92, 0.93], rs: [1, 1, 1, 1, 1, 1], rec: 'Instant', ap: { table: 'Deposit runoff', leaf: 'DEP_RET_UNINS', scn: 'Idiosyncratic', op: 'set', v: 0 } },
+{ id: 'r2', label: 'Prepayment \u00d7 2', table: 'Prepayment speed', leaf: 'All leaves', change: '\u00d7 multiply 2', was: '1.0x', now: '2.0x', delta: '+1.0x', ow: [1, 1, 1, 1, 1, 1], rs: [1, 1, 1.01, 1.03, 1.05, 1.07], rec: 'Instant' }
+]
+};
+}
+renderVals() {
+const P = this.props || {}, S = this.state || {};
+const run = P.kind === 'run';
+const tab = S.tab || (run ? 'compare' : 'changes');
+const QA = this.QA();
+const ALL = QA.stress.concat(QA.relief);
+const ch = S.ch || [];
+const used = {}; ch.forEach((c) => { if (c.qa) used[c.qa] = true; });
+const HZ = ['Overnight', '7-day', '30-day', '90-day', '180-day', '1-year'];
+const RES = [1200, 1600, 2479.9, 3100, 3500, 3880];
+const BASE_R = [317.34, 186.73, 109.96, 111.98, 103.3, 94.73];
+const YES_R = [301.2, 181.9, 106.8, 108.4, 101.9, 92.1];
+const LIM = [[100, 110], [110, 125], [110, 120], [105, 115], [105, 115], [100, 110]];
+const fm = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const pc = (v) => v.toFixed(2) + '%';
+const sg = (v) => (v >= 0 ? '+' : '\u2212') + fm(Math.abs(v));
+const chip = (st) => st === 'OK' ? 'font-size:10px;font-weight:600;border-radius:4px;padding:2px 8px;margin-left:6px;background:#1f9d55;color:#fff;' : (st === 'Trigger' ? 'font-size:10px;font-weight:600;border-radius:4px;padding:2px 8px;margin-left:6px;border:1px solid #d9822b;color:#b3560f;background:#fff;' : 'font-size:10px;font-weight:600;border-radius:4px;padding:2px 8px;margin-left:6px;border:1px solid #d64545;color:#b02a2a;background:#fff;');
+const stat = (r, i) => r < LIM[i][0] ? 'Breach' : (r < LIM[i][1] ? 'Trigger' : 'OK');
+// A = left side, B = right side
+let aRes, aOut, bRes, bOut;
+if (run) {
+aRes = RES.map((v) => v * 0.97); aOut = aRes.map((v, i) => v / (YES_R[i] / 100));
+bRes = RES.slice(); bOut = bRes.map((v, i) => v / (BASE_R[i] / 100));
+} else {
+aRes = RES.slice(); aOut = aRes.map((v, i) => v / (BASE_R[i] / 100));
+bRes = aRes.map((v, i) => v * ch.reduce((m, c) => m * c.rs[i], 1)); bOut = aOut.map((v, i) => v * ch.reduce((m, c) => m * c.ow[i], 1));
+}
+const aR = aRes.map((v, i) => v / aOut[i] * 100), bR = bRes.map((v, i) => v / bOut[i] * 100);
+const surv = (R) => { for (let i = 0; i < 6; i++) { if (R[i] < 100) { if (i === 0) return 1; const D = [1, 7, 30, 90, 180, 365]; return Math.round(D[i - 1] + (R[i - 1] - 100) / (R[i - 1] - R[i]) * (D[i] - D[i - 1])); } } return 366; };
+const low = (R) => { let k = 0; R.forEach((v, i) => { if (v < R[k]) k = i; }); return k; };
+const sv = (R) => { const d = surv(R); return d > 365 ? '365+ days' : d + ' days'; };
+const a30 = aRes[2] - aOut[2], b30 = bRes[2] - bOut[2];
+const sRow = (l, a, b, d, st) => ({ l: l, a: a, b: b, d: d, chip: st || '', chipStyle: st ? chip(st) : 'display:none;' });
+const sumRows = [
+sRow('30-day resources', fm(aRes[2]), fm(bRes[2]), sg(bRes[2] - aRes[2])),
+sRow('30-day net outflows', fm(aOut[2]), fm(bOut[2]), sg(bOut[2] - aOut[2])),
+sRow('30-day ratio', pc(aR[2]), pc(bR[2]), (bR[2] - aR[2] >= 0 ? '+' : '\u2212') + Math.abs(bR[2] - aR[2]).toFixed(2) + ' pts', stat(bR[2], 2)),
+sRow('30-day surplus', fm(a30), fm(b30), sg(b30 - a30)),
+sRow('Survival horizon', sv(aR), sv(bR), (surv(bR) - surv(aR) >= 0 ? '+' : '\u2212') + Math.abs(Math.min(surv(bR), 366) - Math.min(surv(aR), 366)) + ' days', surv(bR) > 365 ? 'OK' : (surv(bR) > 180 ? 'Trigger' : 'Breach')),
+sRow('Lowest ratio', pc(aR[low(aR)]) + ' (' + HZ[low(aR)] + ')', pc(bR[low(bR)]) + ' (' + HZ[low(bR)] + ')', '')
+];
+const x = (i) => 70 + i * 200, y = (v) => 240 - (v / 4400) * 220;
+const pts = (arr) => arr.map((v, i) => x(i) + ',' + y(v).toFixed(1)).join(' ');
+const chart = { res: pts(bRes), outA: pts(aOut), outB: pts(bOut), area: pts(bRes) + ' ' + x(5) + ',240 ' + x(0) + ',240' };
+const nameA = run ? 'ILST 2026-12-01' : 'Q3 2026 Quarterly ILST', nameB = run ? 'ILST 2026-11-30' : 'What-if 4';
+const addCh = (c) => this.setState({ ch: ch.concat([c]) });
+const mkQ = (q, kind) => ({ label: q.label, used: !!used[q.id], add: () => addCh({ qa: q.id, table: q.table, leaf: q.leaf, change: q.change, was: q.was, now: q.now, delta: q.delta, ow: q.ow, rs: q.rs, rec: q.rec, ap: q.ap, effect: kind }),
+style: 'border-radius:5px;padding:6px 12px;min-height:34px;font-size:11px;background:#fff;border:1px solid ' + (used[q.id] ? '#d5dae1' : (kind === 'Stress' ? '#e8b48a' : '#9fd1b4')) + ';color:' + (used[q.id] ? '#9aa4b2' : (kind === 'Stress' ? '#b3560f' : '#1f5c3d')) + ';' });
+const nf = { table: S.nt || 'Runoff', leaf: S.nl || 'All leaves', val: S.nv === undefined ? '1.25' : S.nv };
+const nvNum = parseFloat(nf.val);
+const nfStress = nf.table === 'Haircut' ? nvNum > 1 : (nf.table === 'Pledgeable share' ? nvNum < 1 : nvNum > 1);
+nf.effect = isNaN(nvNum) || nvNum === 1 ? 'No effect' : (nfStress ? 'Stress' : 'Relief');
+nf.effStyle = 'font-size:11px;border-radius:10px;padding:2px 10px;border:1px solid ' + (nf.effect === 'Relief' ? '#9fd1b4' : (nf.effect === 'Stress' ? '#e8b48a' : '#d5dae1')) + ';color:' + (nf.effect === 'Relief' ? '#1f5c3d' : (nf.effect === 'Stress' ? '#b3560f' : '#6b7686')) + ';';
+nf.setTable = (e) => this.setState({ nt: e.target.value }); nf.setLeaf = (e) => this.setState({ nl: e.target.value }); nf.setVal = (e) => this.setState({ nv: e.target.value });
+nf.add = () => {
+if (isNaN(nvNum) || nvNum <= 0) return;
+const f = nvNum, up = nf.table === 'Haircut' ? (f - 1) * 0.16 : (f - 1) * 0.45;
+let ow = [1, 1, 1, 1, 1, 1], rs = [1, 1, 1, 1, 1, 1];
+if (nf.table === 'Runoff') ow = ow.map(() => 1 + up * 0.45); else if (nf.table === 'Haircut') rs = rs.map(() => 1 - up * 0.25); else if (nf.table === 'Pledgeable share') rs = rs.map(() => 1 + (f - 1) * 0.3); else ow = ow.map(() => 1 + (f - 1) * 0.1);
+const base = { Runoff: 14, Haircut: 3, 'Pledgeable share': 90, 'Deposit beta': 40 }[nf.table];
+addCh({ ap: { table: nf.table === 'Runoff' ? 'Deposit runoff' : nf.table, leaf: nf.leaf === 'All leaves' ? '*' : nf.leaf, scn: nf.table === 'Runoff' ? 'Idiosyncratic' : '*', op: 'mul', v: f }, table: nf.table, leaf: nf.leaf, change: '\u00d7 multiply ' + nf.val, was: base.toFixed(1) + '%', now: (base * f).toFixed(1) + '%', delta: (f >= 1 ? '+' : '\u2212') + Math.abs(base * f - base).toFixed(1), ow: ow, rs: rs, rec: 'Instant', effect: nf.effect === 'Relief' ? 'Relief' : 'Stress' });
+};
+const chRows = ch.map((c, i) => ({ n: String(i + 1), table: c.table, leaf: c.leaf, change: c.change, effect: c.effect, effStyle: 'font-size:11px;border-radius:10px;padding:2px 10px;border:1px solid ' + (c.effect === 'Relief' ? '#9fd1b4' : '#e8b48a') + ';color:' + (c.effect === 'Relief' ? '#1f5c3d' : '#b3560f') + ';', recalc: c.rec === 'Recalculates' ? 'Recalculates (~20 s)' : 'Instant', recStyle: 'font-size:11px;font-weight:600;border-radius:10px;padding:2px 10px;' + (c.rec === 'Recalculates' ? 'background:#fdf0d5;color:#7a4b00;' : 'background:#e3f1e9;color:#1f5c3d;'), remove: () => this.setState({ ch: ch.filter((_, j) => j !== i) }) }));
+const n = ch.length;
+const m = {
+isWi: !run, nameB: nameB, crumbA: nameA, title: nameA + ' vs ' + nameB,
+pill: run ? 'Run comparison' : 'What-if comparison', pillStyle: 'font-size:11px;font-weight:600;border-radius:10px;padding:2px 10px;' + (run ? 'background:#e8f1fa;color:#1f4f75;' : 'background:#fff;color:#1f4f75;border:1px dashed #2f6690;'),
+sub: run ? 'Today\u2019s run against yesterday\u2019s: assumptions, positions and results, differences only' : 'The project against its what-if project: same positions, so the assumptions and the results are what differ',
+a: run ? { kind: 'Project \u00b7 today', name: nameA + ' (today)', meta: 'Complete \u00b7 as-of 2026-12-01 \u00b7 Release R3', open: 'Open project' } : { kind: 'Project', name: nameA, meta: 'Complete \u00b7 as-of 2026-09-30 \u00b7 Release R3 (Production)', open: 'Open project' },
+b: run ? { kind: 'Project \u00b7 yesterday', name: nameB + ' (yesterday)', meta: 'Attested \u00b7 as-of 2026-11-30 \u00b7 Release R2 (superseded)', open: 'Open project', style: 'position: relative; border: 1px solid #d5dae1; border-radius: 8px; padding: 12px 52px 12px 14px; background: #fff' } : { kind: 'What-if Project', name: nameB, meta: 'Opened from ' + nameA + ' \u00b7 not for reporting \u00b7 assumption set ' + nameB, open: 'Open what-if project', style: 'position: relative; border: 1px dashed #2f6690; border-radius: 8px; padding: 12px 52px 12px 14px; background: #fff' },
+tabs: (run ? [['compare', 'Compare'], ['assump', 'Assumptions'], ['pos', 'Positions']] : [['changes', 'Changes' + (n ? ' (' + n + ')' : '')], ['compare', 'Compare'], ['assump', 'Assumptions']]).map((t) => ({ label: t[1], on: tab === t[0], pick: () => this.setState({ tab: t[0] }), style: 'background:none;border:0;border-bottom:2px solid ' + (tab === t[0] ? '#1a2942' : 'transparent') + ';margin-bottom:-1px;padding:12px 0 10px;min-height:44px;font-size:12px;color:' + (tab === t[0] ? '#1a2942' : '#4a5a70') + ';' + (tab === t[0] ? 'font-weight:700;' : '') })),
+tabChanges: !run && tab === 'changes', tabCompare: tab === 'compare', headline: '30-day ratio ' + pc(aR[2]) + ' standard, ' + pc(bR[2]) + ' with these changes (' + stat(bR[2], 2) + '). Survival horizon ' + sv(bR) + '.', tabAssump: tab === 'assump', tabPos: run && tab === 'pos',
+stress: QA.stress.map((q) => mkQ(q, 'Stress')), relief: QA.relief.map((q) => mkQ(q, 'Relief')),
+chHeads: ['#', 'Table', 'Leaf', 'Change', 'Effect', 'Recalculation', ''].map((t) => ({ t: t })), chRows: chRows, noChanges: n === 0, nf: nf,
+syncNote: n ? ('Saved to ' + nameB + ': ' + n + ' assumption change' + (n === 1 ? '' : 's') + (n === 1 ? ' now sits' : ' now sit') + ' in its Assumptions tab, compared with Release R3. Remove a change here and it is removed there.') : ('Changes you add here are saved to the assumptions of ' + nameB + ' at the same time.'),
+sumTitle: run ? nameB + ' vs ' + nameA + ' \u00b7 Consolidated group' : nameB + ' vs standard \u00b7 Idiosyncratic \u00b7 consolidated group',
+sumHeads: [['', 'left'], [run ? 'Yesterday' : 'Standard', 'right'], [run ? 'Today' : 'What-if', 'right'], ['Change', 'right']].map((h) => ({ t: h[0], al: h[1] })), sumRows: sumRows,
+hz: HZ.map((h) => h.replace('-day', 'D').replace('Overnight', 'O/N').replace('-year', 'Y')), aShort: run ? 'Yesterday' : 'Standard', bShort: run ? 'Today' : 'What-if',
+hzA: aR.map(pc), hzB: bR.map((r, i) => ({ t: pc(r), chip: stat(r, i), chipStyle: chip(stat(r, i)).replace('margin-left:6px;', '') })), chart: chart,
+asHeads: [['Table', 'left'], ['Leaf', 'left'], ['Scenario', 'left'], [run ? 'Yesterday (R2)' : 'Release R3', 'right'], [run ? 'Today (R3)' : nameB, 'right'], ['Change', 'right']].map((h) => ({ t: h[0], al: h[1] })),
+asRows: run ? [['Deposit runoff', 'DEP_RET_UNINS', 'Idiosyncratic', '12.0%', '14.0%', '+2.0'], ['Deposit runoff', 'DEP_COM_UNINS', 'Idiosyncratic', '30.0%', '32.0%', '+2.0'], ['Haircut', 'SEC_MBS', 'Base', '2.5%', '3.0%', '\u22120.5'.replace('\u2212', '+')], ['Pledgeable share', 'SEC_MUNI', 'Base', '80.0%', '85.0%', '+5.0']].map((r) => ({ table: r[0], leaf: r[1], scn: r[2], was: r[3], now: r[4], delta: r[5] })) : ch.map((c) => ({ table: c.table, leaf: c.leaf, scn: 'Idiosyncratic', was: c.was, now: c.now, delta: c.delta })),
+asVer: run ? 'R3' : 'WI', yes: true, no: false, chJson: JSON.stringify(ch.map((c) => c.ap).filter((a) => !!a)), hasUnmapped: !run && ch.some((c) => !c.ap), unmapped: 'Not shown in this view because they sit in tables outside Behaviour by Product: ' + ch.filter((c) => !c.ap).map((c) => c.table + ' (' + c.change + ')').join('; ') + '.',
+assumpNote: run ? 'Every assumption for today\u2019s run (Release R3) against yesterday\u2019s (Release R2): 1st value, 2nd value and the change in each cell. Browse the product groups and tables as in the Assumption Library.' : 'Every assumption for ' + nameB + ' against Release R3: 1st value, 2nd value and the change in each cell. Browse the product groups and tables as in the Assumption Library. It is the same set as the what-if project\u2019s Assumptions tab.',
+noAs: !run && n === 0,
+posHeads: [['Account', 'left'], ['2026-11-30', 'right'], ['2026-12-01', 'right'], ['Change', 'right']].map((h) => ({ t: h[0], al: h[1] })),
+posRows: [['Cash at the Fed', 480, 500], ['Treasuries, AFS', 1180, 1210], ['Retail deposits, insured', 6150, 6090], ['FHLB advances', 1200, 1100]].map((r) => ({ n: r[0], a: fm(r[1]), b: fm(r[2]), d: sg(r[2] - r[1]) }))
+};
+return { m: m };
+}
+}
+</script>
+</body>
+</html>

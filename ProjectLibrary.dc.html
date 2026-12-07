@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project library</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="app.css">
+<script src="./app.js" defer></script>
+<link rel="stylesheet" href="ds/empyrean-explorer/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif}
+button{font-family:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
+a.lib-row:hover{background:#f5f7fa}
+</style>
+</helmet>
+<div style="width: 1216px; min-height: 1100px; box-sizing: border-box; display: flex; border: 1px solid #d9dde3; border-radius: 12px; overflow: hidden; background: #fff; font-family: 'Source Sans 3', system-ui, sans-serif; color: #1a2942; font-size: 12px">
+
+<div style="width: 190px; flex: none; background: #2d3e50; color: #e6ebf1; display: flex; flex-direction: column">
+<div style="padding: 18px 14px 6px; display: flex; align-items: center; justify-content: space-between">
+<svg width="46" height="28" viewBox="0 0 46 28" aria-label="Empyrean Solutions" role="img"><path d="M2 26V14M8 26V8M14 26V3M20 26V10M26 26V5M32 26V12M38 26V9M44 26V16" stroke="#fff" stroke-width="3.2" fill="none"></path></svg>
+<span style="width: 12px; height: 12px; border: 1.5px solid #c3ccd6; border-radius: 50%; display: inline-block" aria-hidden="true"></span>
+</div>
+<div style="padding: 10px 14px 14px; font-size: 9px; letter-spacing: 0.08em; color: #aeb9c6">ILST</div>
+<div style="padding: 10px 14px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 2px; display: inline-block"></span>Workspace<span style="margin-left: auto; font-size: 9px">&#708;</span></div>
+<div style="background: #263545">
+<div style="padding: 10px 14px 10px 30px; display: flex; gap: 8px; align-items: center; background: #3a4c5f; font-weight: 600; color: #fff"><span style="width: 10px; height: 10px; border: 1.5px solid #fff; border-radius: 2px; display: inline-block"></span>Projects</div>
+<div style="padding: 10px 14px 10px 30px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 50%; display: inline-block"></span>Market data</div>
+</div>
+<div style="padding: 10px 14px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 2px; display: inline-block"></span>Assumption Library<span style="margin-left: auto; font-size: 9px">&#709;</span></div>
+<div style="padding: 10px 14px; display: flex; gap: 8px; align-items: center"><span style="width: 10px; height: 10px; border: 1.5px solid #c3ccd6; border-radius: 50%; display: inline-block"></span>Governance<span style="margin-left: auto; font-size: 9px">&#709;</span></div>
+<div style="margin-top: auto; border-top: 1px solid #3d4f62; padding: 14px; display: flex; gap: 8px; align-items: center">
+<span style="width: 18px; height: 18px; border-radius: 50%; background: #d9803a; color: #fff; font-size: 8px; font-weight: 600; display: inline-flex; align-items: center; justify-content: center">EC</span>Eoin Cronin<span style="margin-left: auto; font-size: 9px">&#709;</span>
+</div>
+</div>
+
+
+<div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
+<div style="padding: 16px 24px; border-bottom: 1px solid #eceef1; font-size: 12px; color: #4a5a70">Workspace / <b style="color: #1a2942">Projects</b></div>
+<div style="padding: 20px 24px 28px">
+
+<div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 16px">
+<div>
+<h1 style="margin: 0; font-size: 20px; font-weight: 700; color: #1a2942">Project library</h1>
+<div style="margin-top: 4px; font-size: 12px; color: #4a5a70">Every project and the what-ifs built on it. Open one to see its settings, data, run and results.</div>
+</div>
+<button type="button" style="background: #2d3e50; color: #fff; border: 0; border-radius: 5px; padding: 8px 16px; min-height: 36px; font-size: 12px; font-weight: 600">New project</button>
+</div>
+
+<div style="margin-top: 18px; border: 1px solid #eceef1; border-radius: 8px">
+<div style="padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap">
+<div style="font-size: 15px; font-weight: 700; color: #29404E">All projects <span style="font-size: 12px; font-weight: 400; color: #4a5a70; margin-left: 6px">{{ countLine }}</span></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<input type="text" value="{{ q }}" onInput="{{ onQ }}" placeholder="Search projects" aria-label="Search projects" autocomplete="off" style="min-height: 34px; width: 220px; box-sizing: border-box; padding: 6px 10px; border: 1px solid #b7c0cc; border-radius: 5px; font-family: inherit; font-size: 12px">
+<select aria-label="Type" onChange="{{ onType }}" style="min-height: 34px; padding: 6px 10px; border: 1px solid #b7c0cc; border-radius: 5px; font-family: inherit; font-size: 12px; background: #fff; color: #1a2942">
+<option value="all" selected="{{ typeAll }}">All types</option><option value="project" selected="{{ typeProject }}">Projects</option><option value="whatif" selected="{{ typeWhatif }}">What-ifs</option></select>
+<select aria-label="Status" onChange="{{ onStatus }}" style="min-height: 34px; padding: 6px 10px; border: 1px solid #b7c0cc; border-radius: 5px; font-family: inherit; font-size: 12px; background: #fff; color: #1a2942">
+<option value="all" selected="{{ stAll }}">All statuses</option><option value="Running" selected="{{ stRunning }}">Running</option><option value="Completed" selected="{{ stCompleted }}">Completed</option><option value="Saved" selected="{{ stSaved }}">Saved</option><option value="Attested" selected="{{ stAttested }}">Attested</option></select>
+</div>
+</div>
+
+<div style="display: flex; align-items: center; border-top: 1px solid #eceef1; border-bottom: 1px solid #eceef1; background: #f7f8fa; font-size: 11px; font-weight: 700; color: #3a4a60; min-height: 38px">
+<div style="width: 32px; flex: none"></div>
+<div style="flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) 88px 130px 130px 118px 108px 28px; gap: 0 10px; align-items: center; padding-right: 12px">
+<div>Name</div><div>As-of</div><div>Status</div><div>30-day ratio</div><div>Last run</div><div>Owner</div><div></div>
+</div>
+</div>
+
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
+<div style="display: flex; align-items: stretch; border-bottom: 1px solid #eceef1; background: {{ r.bg }}">
+<div style="width: 32px; flex: none; display: flex; align-items: center; justify-content: center">
+<sc-if value="{{ r.hasKids }}" hint-placeholder-val="{{ true }}"><button type="button" aria-expanded="{{ r.open }}" aria-label="{{ r.toggleLabel }}" onClick="{{ r.toggle }}" style="background: none; border: 0; width: 28px; height: 28px; font-size: 14px; color: #4a5a70">{{ r.chev }}</button></sc-if>
+</div>
+<a class="lib-row" href="{{ r.href }}" style="flex: 1 1 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) 88px 130px 130px 118px 108px 28px; gap: 0 10px; align-items: center; padding: 10px 12px 10px 0; text-decoration: none; color: inherit; min-height: 52px">
+<div style="min-width: 0; padding-left: {{ r.indent }}px">
+<div style="font-size: 12.5px; font-weight: 600; color: #1a2942; line-height: 1.3">{{ r.name }}<sc-if value="{{ r.isWhatif }}" hint-placeholder-val="{{ false }}"><span style="margin-left: 8px; font-size: 10px; font-weight: 600; border-radius: 10px; padding: 1px 8px; background: #e8f1fa; color: #1f4f75">What-if</span></sc-if></div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 2px">{{ r.sub }}</div>
+</div>
+<div>{{ r.asof }}</div>
+<div>
+<span style="{{ r.pill }}">{{ r.status }}</span>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 3px">{{ r.step }}</div>
+</div>
+<div>
+<sc-if value="{{ r.hasRatio }}" hint-placeholder-val="{{ true }}"><span style="font-weight: 700; color: {{ r.ratioColor }}">{{ r.ratio }}</span><span style="margin-left: 6px; font-size: 11px; color: {{ r.ratioColor }}">{{ r.band }}</span></sc-if>
+<sc-if value="{{ r.noRatio }}" hint-placeholder-val="{{ false }}"><span style="color: #6b7a8e">Not yet available</span></sc-if>
+</div>
+<div style="color: #3a4a60">{{ r.last }}</div>
+<div style="color: #3a4a60">{{ r.owner }}</div>
+<div style="color: #6b7a8e; font-size: 14px" aria-hidden="true">&#8250;</div>
+</a>
+</div>
+</sc-for>
+<sc-if value="{{ empty }}" hint-placeholder-val="{{ false }}"><div style="padding: 28px; text-align: center; color: #4a5a70">No projects match these filters.</div></sc-if>
+</div>
+
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1216,"height":1100}}'>
+class Component extends DCLogic {
+renderVals() {
+const S = this.state || {};
+const q = S.q || '', type = S.type || 'all', st = S.status || 'all';
+const open = S.open || { q3: true };
+const LIM = 110, TRG = 115;
+const band = (v) => (v < LIM ? ['Breach', '#9a2b22', '#b3342a'] : v < TRG ? ['Trigger', '#7a4b00', '#c47a00'] : ['OK', '#1f5c3d', '#2e7d5b']);
+const PILL = { Running: 'background:#1a2942;color:#fff;', Completed: 'background:#e3f1e9;color:#1f5c3d;', Saved: 'background:#e8f1fa;color:#1f4f75;', Attested: 'background:#e8eaee;color:#3a4a60;' };
+const P = (id, name, asof, rel, sc, status, step, ratio, last, owner, href, kids) => ({ id, name, asof, rel, sc, status, step, ratio, last, owner, href, kids: kids || [] });
+const W = (id, name, asof, rel, sc, status, step, ratio, last, owner, href) => Object.assign(P(id, name, asof, rel, sc, status, step, ratio, last, owner, href), { w: true });
+const DATA = [
+P('d1001', 'Daily ILST', '2026-10-01', 'R3', 4, 'Running', 'Step 3 of 4: Process', null, '2026-10-02 06:30', 'Scheduler', 'ProjectRun.dc.html'),
+P('q3', 'Q3 2026 Quarterly ILST', '2026-09-30', 'R3', 2, 'Completed', 'Step 4 of 4: Results', 109.3, '2026-10-01 18:42', 'Treasury analyst', 'ProjectResults.dc.html', [
+W('w1', 'Prepayment x2, haircuts +5 pts', '2026-09-30', 'R3, edited', 2, 'Completed', 'Step 4 of 4: Results', 105.0, '2026-10-02 11:05', 'Model risk', 'ProjectResults.dc.html'),
+W('w2', 'Deposit run +25%', '2026-09-30', 'R3', 1, 'Saved', 'Not run yet', 91.6, '2026-10-02 09:14', 'Treasury analyst', 'ProjectInProgress.dc.html')]),
+P('d0930', 'Daily ILST', '2026-09-30', 'R3', 4, 'Attested', 'Step 4 of 4: Results', 106.2, '2026-10-01 06:31', 'Scheduler', 'ProjectResults.dc.html'),
+P('d0929', 'Daily ILST', '2026-09-29', 'R3', 4, 'Attested', 'Step 4 of 4: Results', 112.8, '2026-09-30 06:30', 'Scheduler', 'ProjectResults.dc.html'),
+P('d0928', 'Daily ILST', '2026-09-28', 'R3', 4, 'Attested', 'Step 4 of 4: Results', 109.7, '2026-09-29 06:32', 'Scheduler', 'ProjectResults.dc.html'),
+P('d0925', 'Daily ILST', '2026-09-25', 'R3', 4, 'Attested', 'Step 4 of 4: Results', 117.2, '2026-09-28 06:30', 'Scheduler', 'ProjectResults.dc.html'),
+P('m0831', 'Month-end ILST', '2026-08-31', 'R3', 4, 'Attested', 'Step 4 of 4: Results', 144.5, '2026-09-01 06:30', 'Scheduler', 'ProjectResults.dc.html'),
+P('m0731', 'Month-end ILST', '2026-07-31', 'R2', 4, 'Attested', 'Step 4 of 4: Results', 131.8, '2026-08-01 06:30', 'Scheduler', 'ProjectResults.dc.html'),
+P('q2', 'Q2 2026 Quarterly ILST', '2026-06-30', 'R2', 4, 'Attested', 'Step 4 of 4: Results', 120.4, '2026-07-01 17:05', 'Treasury analyst', 'ProjectResults.dc.html')
+];
+const match = (r) => (!q || (r.name + ' ' + r.owner + ' ' + r.asof).toLowerCase().indexOf(q.toLowerCase()) > -1) && (st === 'all' || r.status === st);
+const rows = [];
+const filtering = !!q || st !== 'all' || type !== 'all';
+let shown = 0, total = 0;
+DATA.forEach((p) => {
+total += 1 + p.kids.length;
+const kids = p.kids.filter((k) => type !== 'project' && match(k));
+const selfOk = type !== 'whatif' && match(p);
+if (!selfOk && !kids.length) return;
+const isOpen = !!open[p.id] || (filtering && kids.length > 0);
+const mk = (r, child) => {
+const b = r.ratio === null ? null : band(r.ratio);
+return { name: r.name, isWhatif: !!r.w, sub: (r.w ? 'On ' + p.name + ' \u00b7 ' : '') + r.rel + ' \u00b7 ' + r.sc + (r.sc === 1 ? ' scenario' : ' scenarios'), asof: r.asof, status: r.status, pill: 'font-size:11px;font-weight:600;border-radius:10px;padding:2px 10px;white-space:nowrap;' + PILL[r.status], step: r.step,
+hasRatio: !!b, noRatio: !b, ratio: b ? r.ratio.toFixed(1) + '%' : '', band: b ? b[0] : '', ratioColor: b ? b[1] : '#1a2942', last: r.last, owner: r.owner, href: r.href, indent: child ? 22 : 0, bg: child ? '#fafbfc' : '#fff',
+hasKids: false, open: false, chev: '', toggleLabel: '', toggle: () => {} };
+};
+if (selfOk || kids.length) {
+const row = mk(p, false);
+if (p.kids.length) { row.hasKids = true; row.open = isOpen; row.chev = isOpen ? '\u25BE' : '\u25B8'; row.toggleLabel = (isOpen ? 'Hide' : 'Show') + ' what-ifs on ' + p.name; row.toggle = () => { const o = Object.assign({ q3: true }, this.state.open || {}); o[p.id] = !isOpen; this.setState({ open: o }); }; row.sub += ' \u00b7 ' + p.kids.length + (p.kids.length === 1 ? ' what-if' : ' what-ifs'); }
+if (selfOk || type === 'all') { rows.push(row); shown++; }
+if (isOpen) kids.forEach((k) => { rows.push(mk(k, true)); shown++; });
+}
+});
+return {
+rows, empty: rows.length === 0, q,
+countLine: shown + ' of ' + total + ' shown',
+typeAll: type === 'all', typeProject: type === 'project', typeWhatif: type === 'whatif',
+stAll: st === 'all', stRunning: st === 'Running', stCompleted: st === 'Completed', stSaved: st === 'Saved', stAttested: st === 'Attested',
+onQ: (e) => this.setState({ q: e.target.value }),
+onType: (e) => this.setState({ type: e.target.value }),
+onStatus: (e) => this.setState({ status: e.target.value })
+};
+}
+}
+</script>
+</body>
+</html>

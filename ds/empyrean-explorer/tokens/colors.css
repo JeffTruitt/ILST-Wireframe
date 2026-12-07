@@ -1,0 +1,144 @@
+:root {
+  /* ── Navy / slate ink ramp (brand anchor) ── */
+  --navy-950: #001f3f;   /* trend-table column headers */
+  --navy-900: #132a43;   /* heavy 2px table header rule, KPI ink */
+  --navy-800: #1a2942;   /* --primary: headers, active segment tab, modal header, tooltips */
+  --navy-750: #1f3b52;   /* active pill (Chart Options), rail header rule */
+  --navy-700: #2a3f5f;   /* --primary-light: hover on dark buttons */
+  --slate-700: #29404e;  /* data ink, chart axes, WA coupon line, legacy toggles */
+  --slate-650: #2b495e;  /* sidebar background */
+  --slate-600: #31465a;
+  --slate-500: #4d6377;  /* captions */
+  --slate-450: #526a7e;  /* inactive pill text */
+  --slate-400: #5b7185;  /* legend text, group-row labels */
+  --slate-300: #8b9dad;  /* eyebrow labels */
+  --slate-250: #93a3b2;
+  --slate-200: #9aa8b4;  /* muted/prior row ink */
+  --slate-150: #a6b3bf;  /* hints */
+  --slate-100: #b6c2cd;  /* checkbox border, muted headers */
+  --slate-50:  #c2cdd7;  /* em-dash / empty cells */
+
+  /* ── Steel blue (data + interactive) ── */
+  --steel-700: #2c5a8a;
+  --steel-600: #2f6690;  /* link hover, rail icon stroke */
+  --steel-500: #4682b4;  /* primary chart series, links, pills on navy */
+  --steel-300: #7ba7d4;
+  --steel-200: #a8c8e8;  /* prior-period series */
+  --blue-700:  #2a528c;
+  --blue-500:  #1a8cff;  /* drillable row label hover */
+  --blue-100:  #eaf2f9;  /* rail icon tile */
+  --blue-50:   #edf4fc;  /* total rows */
+  --row-hover: #edf2f9;  /* table row hover */
+  --cell-tint: #f6f9fd;  /* numeric cell tint in summary tables */
+
+  /* ── Neutrals ── */
+  --white: #ffffff;
+  --gray-50:  #fafbfc;
+  --gray-75:  #f7f9fc;   /* sticky table header, modal footer */
+  --gray-100: #f7f8fa;   /* section header band, segment-tab bar */
+  --gray-150: #f1f4f7;   /* pill-rail track */
+  --gray-200: #f0f2f5;   /* app canvas */
+  --gray-250: #eef1f6;
+  --gray-300: #eaeced;   /* trend-table row divider */
+  --gray-350: #e8edf2;   /* summary-table row divider */
+  --gray-400: #e4e5e7;   /* chart grid lines */
+  --gray-450: #e2e5ea;   /* --border */
+  --gray-500: #dfe5ea;   /* pill-rail border */
+  --gray-600: #c8d0dc;   /* control border, scrollbar thumb */
+  --gray-700: #96999f;   /* trend-table header underline */
+  --gray-800: #6b7280;   /* --text-muted */
+  --gray-900: #424242;   /* table body ink */
+  --ink:      #1a1a2e;   /* --text */
+
+  /* ── Gold accent (legacy Explorer chrome: primary buttons, filter badge, import) ── */
+  --gold-500: #c8a96e;
+  --gold-400: #d4ba85;
+  --gold-600: #b8944a;
+
+  /* ── Semantic ── */
+  --positive: #2e7d52;          --positive-bg: rgba(46,125,82,0.10);   --positive-ink: #1f6b4a;
+  --negative: #b84040;          --negative-bg: rgba(184,64,64,0.10);   --negative-ink: #a33a2b;
+  --neutral-change: #9aa8b4;
+  --success: #059669;  --success-bg: #d1fae5;  --success-ink: #065f46;
+  --warning: #d97706;  --warning-bg: #fef3c7;  --warning-ink: #92400e;
+  --danger:  #dc2626;  --danger-bg:  #fee2e2;  --danger-ink:  #991b1b;
+  --info:    #2563eb;  --info-bg:    #dbeafe;  --info-ink:    #1e40af;
+
+  /* ── Chart palettes ── */
+  --chart-primary: var(--steel-500);
+  --chart-prior: var(--steel-200);
+  --chart-line: var(--slate-700);
+  --chart-line-prior: #a8873b;   /* deposits secondary line */
+  --chart-grid: var(--gray-400);
+  --chart-axis: var(--slate-700);
+  --mix-1: #1a2942; --mix-2: #4682b4; --mix-3: #0078d4; --mix-4: #a8c8e8;
+  --mix-5: #003d7a; --mix-6: #4da3ff; --mix-7: #5bb5f5; --mix-8: #82c7fc;
+  --product-1: #7d46b4; --product-2: #9d6bc9; --product-3: #b68fd9; --product-4: #cdb1e5; --product-5: #e2d2ee;
+  --tenor-1: #118888; --tenor-2: #3aa39e; --tenor-3: #65bbb5; --tenor-4: #90d2cd; --tenor-5: #bceae5;
+
+  /* ── Reporting Library palettes (reporting-library.replit.app/colors) ── */
+  /* Deposits — bars & lines */
+  --dep-bar-main: #4682b4;  --dep-bar-secondary: #a8c8e8;
+  --dep-line-primary: #29404e;  --dep-line-secondary: #a8873b;
+  /* Loans — bars & lines */
+  --loan-bar-main: #7d46b4;  --loan-bar-secondary: #c8a8e8;
+  --loan-line-primary: #3c2870;  --loan-line-secondary: #989fce;
+  /* Deposits ramp (1 darkest → 10 lightest) */
+  --dep-1: #0d1e30; --dep-2: #1a2942; --dep-3: #1e3a5f; --dep-4: #1f4e7d; --dep-5: #2563a8;
+  --dep-6: #3b7dc8; --dep-7: #85b7eb; --dep-8: #a8cafe; --dep-9: #bdd9f8; --dep-10: #daeeff;
+  /* Loans ramp (1 darkest → 10 lightest) */
+  --loan-1: #1a0d2e; --loan-2: #2d1b4e; --loan-3: #3d2470; --loan-4: #512d8f; --loan-5: #6b3fa8;
+  --loan-6: #8a5cc4; --loan-7: #a97dd8; --loan-8: #c4a3e8; --loan-9: #dcc5f4; --loan-10: #efe0fb;
+  /* Ancillary products — teal (01 lightest → 10 darkest; anchor 07) */
+  --anc-1: #e0f2f2; --anc-2: #c2e6e6; --anc-3: #9fd5d5; --anc-4: #7bc3c3; --anc-5: #55b0b0;
+  --anc-6: #2e9c9c; --anc-7: #118888; --anc-8: #0e7373; --anc-9: #0b5e5e; --anc-10: #084848;
+  /* Reds & greens — change semantics */
+  --positive-band: rgba(78,184,122,0.15);   /* #4EB87A @15% */
+  --negative-band: rgba(217,107,107,0.15);  /* #D96B6B @15% */
+  --trend-line: #2563a8;                    /* overlay/reference line (Cobalt) */
+  --chart-grid-soft: rgba(133,183,235,0.30);
+  --chart-axis-soft: rgba(133,183,235,0.60);
+  /* Multi-color categorical (stacked series) */
+  --cat-1: #185fa5; --cat-2: #1d9e75; --cat-3: #d85a30; --cat-4: #7b3fad; --cat-5: #c49a10;
+  --cat-6: #1a7fa8; --cat-7: #b33d6e; --cat-8: #3d7a3d; --cat-9: #8c4a1e; --cat-10: #4a6580;
+  /* Single instrument / single series */
+  --single-series: #2a528c;
+
+  /* ── Semantic aliases ── */
+  --primary: var(--navy-800);
+  --primary-light: var(--navy-700);
+  --accent: var(--gold-500);
+  --accent-hover: var(--gold-400);
+  --bg: var(--gray-200);
+  --card: var(--white);
+  --border: var(--gray-450);
+  --text: var(--ink);
+  --text-muted: var(--gray-800);
+
+  --surface-canvas: var(--gray-200);
+  --surface-card: var(--white);
+  --surface-band: var(--gray-100);
+  --surface-sticky: var(--gray-75);
+  --surface-track: var(--gray-150);
+  --surface-sidebar: var(--slate-650);
+  --surface-inverse: var(--navy-800);
+
+  --text-heading: var(--slate-700);
+  --text-data: var(--slate-700);
+  --text-body: var(--gray-900);
+  --text-caption: var(--slate-500);
+  --text-eyebrow: var(--slate-300);
+  --text-hint: var(--slate-150);
+  --text-empty: var(--slate-50);
+  --text-link: var(--steel-500);
+  --text-link-hover: var(--steel-600);
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: rgba(255,255,255,0.7);
+
+  --border-control: var(--gray-600);
+  --border-track: var(--gray-500);
+  --border-row: var(--gray-300);
+  --rule-header: var(--gray-700);
+  --rule-header-strong: var(--navy-900);
+  --focus-ring: var(--slate-700);
+}

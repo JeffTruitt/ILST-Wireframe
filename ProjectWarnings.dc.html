@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project: Data warnings</title>
+<script src="./support.js"></script>
+<script src="./vendor/highcharts.js"></script>
+<link rel="stylesheet" href="app.css">
+<script src="./app.js" defer></script>
+<link rel="stylesheet" href="ds/empyrean-explorer/styles.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;font-family:'Source Sans 3',system-ui,sans-serif}
+</style>
+</helmet>
+<dc-import name="Project" tab="data" sub="warnings" version="R3" hint-size="1216px,1050px"></dc-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1216,"height":1050}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

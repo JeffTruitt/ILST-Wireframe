@@ -1,0 +1,36 @@
+:root {
+  --space-2: 2px; --space-3: 3px; --space-4: 4px; --space-6: 6px; --space-7: 7px; --space-8: 8px;
+  --space-10: 10px; --space-12: 12px; --space-14: 14px; --space-16: 16px; --space-18: 18px;
+  --space-20: 20px; --space-22: 22px; --space-24: 24px; --space-28: 28px; --space-32: 32px;
+
+  --radius-xs: 2px;   /* legend swatches, checkboxes, chart columns */
+  --radius-sm: 3px;   /* pills inside a track */
+  --radius-md: 4px;   /* buttons, segment tabs, tracks, inputs */
+  --radius-lg: 6px;   /* KPI tiles, filter inputs */
+  --radius: 8px;      /* cards / summary sections */
+  --radius-xl: 10px;  /* modals, count pills */
+  --radius-2xl: 12px; /* chart tooltip, dialogs */
+  --radius-full: 999px;
+
+  --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);  /* cards */
+  --shadow-lg: 0 4px 12px rgba(0,0,0,0.1);
+  --shadow-popover: 0 4px 16px rgba(0,0,0,0.15);   /* chart tooltip */
+  --shadow-dropdown: 0 8px 24px rgba(0,0,0,0.15);
+  --shadow-modal: 0 8px 40px rgba(0,0,0,0.22);
+  --shadow-dialog: 0 20px 60px rgba(0,0,0,0.3);
+  --shadow-sidebar: 0 0 10px rgba(0,0,0,0.4);
+  --shadow-sticky-col: 2px 0 4px rgba(0,0,0,0.08);
+  --scrim: rgba(15,25,45,0.45);
+
+  --sidebar-width: 270px;
+  --topbar-pad: 16px 32px;
+  --content-pad: 24px 32px;
+  --options-rail-width: 242px;
+  --trend-label-col: 200px;
+  --chart-height: 300px;
+
+  --dur-fast: 0.15s; /* @kind other */
+  --dur-med: 0.2s; /* @kind other */
+  --dur-slow: 0.25s; /* @kind other */
+  --ease: ease; /* @kind other */
+}
