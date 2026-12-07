@@ -59,8 +59,7 @@ button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
 <sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4">
 <button type="button" role="tab" aria-selected="{{ t.on }}" disabled="{{ t.dis }}" onClick="{{ t.pick }}" title="{{ t.stepTxt }}" style="{{ t.style }}; display:inline-flex; align-items:center; gap:7px"><sc-if value="{{ t.isDone }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:15px;height:15px;border-radius:50%;background:#1f7a4d;color:#fff;font-size:10px;line-height:15px;text-align:center;font-weight:700;flex:none">&#10003;</span></sc-if><sc-if value="{{ t.isNext }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:15px;height:15px;border-radius:50%;border:2px solid #c47a00;background:#fff8e8;box-sizing:border-box;flex:none;position:relative"><span style="position:absolute;left:2.5px;top:2.5px;width:6px;height:6px;border-radius:50%;background:#c47a00"></span></span></sc-if><sc-if value="{{ t.isTodo }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width:15px;height:15px;border-radius:50%;border:1.5px solid #aab4c1;box-sizing:border-box;flex:none"></span></sc-if>{{ t.label }}<sc-if value="{{ t.hasStep }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">, {{ t.stepTxt }}</span></sc-if></button>
 </sc-for>
-</div>
-<button type="button" style="margin-left: auto; margin-bottom: 6px; background: #1a2942; color: #fff; border: 0; border-radius: 5px; padding: 6px 14px; min-height: 34px; font-size: 11px; font-weight: 600; white-space: nowrap">Open a What-if</button></div>
+</div></div>
 
 <sc-if value="{{ notAssump }}" hint-placeholder-val="{{ true }}">
 <div style="padding: 0 24px 24px">
@@ -608,11 +607,11 @@ R([T('', { sx: TOT }), T('Need after cash at the Fed', { sx: TOT }), T('', { sx:
 }
 } else if (tab === 'compare') {
 blocks = [
-{ title: 'What-ifs on this project', hasAction: false, action: '', desc: 'Change the assumptions on this project\u2019s saved cash flows to see what moves the ratio. A what-if never changes this project and is not for reporting.', hasDesc: true, hasHead: true, grid: 'minmax(0, 1.6fr) 110px minmax(0, 1fr)', head: [H('What-if'), H('Changes', 'right'), H('Last run')], rows: [
+{ title: 'What-ifs on this project', hasAction: true, action: 'New What-If', desc: 'Change the assumptions on this project\u2019s saved cash flows to see what moves the ratio. A what-if never changes this project and is not for reporting.', hasDesc: true, hasHead: true, grid: 'minmax(0, 1.6fr) 110px minmax(0, 1fr)', head: [H('What-if'), H('Changes', 'right'), H('Last run')], rows: [
 R([LK('What-if 4', 'ComparisonWhatIf.dc.html'), N('3'), T('2026-10-02 11:05')]),
 R([LK('What-if 3', 'ComparisonWhatIf.dc.html'), N('1'), T('2026-10-02 09:14')])
 ] },
-{ title: 'Comparisons', desc: 'A comparison is a child of both things it compares. Open one from here.', hasDesc: true, hasHead: true, grid: 'minmax(0, 1.6fr) minmax(0, 1fr)', head: [H('Comparison'), H('Kind')], rows: [
+{ title: 'Comparisons', hasAction: true, action: 'New Comparison', desc: 'A comparison is a child of both things it compares. Open one from here.', hasDesc: true, hasHead: true, grid: 'minmax(0, 1.6fr) minmax(0, 1fr)', head: [H('Comparison'), H('Kind')], rows: [
 R([LK(p.name + ' vs Q2 2026 Quarterly ILST', 'ComparisonRun.dc.html'), T('Run vs run')]),
 R([LK(p.name + ' vs What-if 4', 'ComparisonWhatIf.dc.html'), T('Project vs what-if project')])
 ] }
