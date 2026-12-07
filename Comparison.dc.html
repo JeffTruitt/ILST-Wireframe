@@ -85,6 +85,119 @@ input:focus-visible,select:focus-visible{outline:2px solid #2f6690;outline-offse
 </sc-for>
 </div>
 
+<sc-if value="{{ m.tabSettings }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
+<div style="font-size: 14px; font-weight: 600">What-If</div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 2px">The name is yours to change. It shows in the page title, What-If | name, and wherever the what-if is listed.</div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 12px" id="wi-name-l">What-if name</div>
+<sc-if value="{{ m.nameView }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; gap: 10px; align-items: center; min-height: 36px; margin-top: 4px">
+<span aria-labelledby="wi-name-l" style="font-size: 13px; font-weight: 600">{{ m.nameB }}</span>
+<button type="button" onClick="{{ m.startEdit }}" aria-label="Edit what-if name" title="Edit what-if name" style="width: 32px; height: 32px; border: 1px solid #c3ccd6; border-radius: 5px; background: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#1a2942" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5l2.5 2.5L5.5 13H3v-2.5L11 2.5z"></path></svg></button>
+<sc-if value="{{ m.nameSaved }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 11px; color: #1f5c3d">Name saved</span></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ m.nameEdit }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px">
+<input type="text" value="{{ m.draftVal }}" onInput="{{ m.onDraft }}" aria-labelledby="wi-name-l" maxlength="60" autocomplete="off" style="width: 380px; max-width: 100%; box-sizing: border-box; min-height: 36px; padding: 7px 10px; border: 1px solid #b7c0cc; border-radius: 5px; font-family: inherit; font-size: 12px; color: #1a2942; background: #fff"></input>
+<button type="button" onClick="{{ m.saveName }}" disabled="{{ m.saveDis }}" style="{{ m.saveStyle }}">Save</button>
+<button type="button" onClick="{{ m.cancelEdit }}" style="background: #fff; border: 1px solid #c3ccd6; color: #1a2942; border-radius: 5px; padding: 8px 14px; min-height: 36px; font-size: 11px; font-weight: 600">Cancel</button>
+</div>
+</sc-if>
+</div>
+<sc-for list="{{ m.setCards }}" as="c" hint-placeholder-count="3">
+<div style="border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
+<div style="font-size: 14px; font-weight: 600">{{ c.title }}</div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 2px">{{ c.desc }}</div>
+<div role="table" aria-label="{{ c.title }}" style="margin-top: 10px; border: 1px solid #e6e9ee; border-radius: 4px">
+<sc-for list="{{ c.rows }}" as="r" hint-placeholder-count="4">
+<div role="row" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); border-bottom: 1px solid #eceef1; align-items: center">
+<div role="cell" style="padding: 10px 12px; font-size: 11px; color: #3a4a60">{{ r.k }}</div>
+<div role="cell" style="padding: 10px 12px; font-size: 11px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><sc-if value="{{ r.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ r.href }}" style="color: #1f4f75; font-weight: 600; text-decoration: underline; text-underline-offset: 2px">{{ r.v }}</a></sc-if><sc-if value="{{ r.isText }}" hint-placeholder-val="{{ true }}"><span style="{{ r.sx }}">{{ r.v }}</span></sc-if><sc-if value="{{ r.isPill }}" hint-placeholder-val="{{ false }}"><span style="{{ r.pillStyle }}">{{ r.pill }}</span></sc-if></div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ m.tabRun }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; flex-wrap: wrap">
+<div><div style="font-size: 14px; font-weight: 600">Verification</div><div style="font-size: 11px; color: #4a5a70; margin-top: 2px">Every step of the run, for every scenario. Changes that recalculate re-run the steps they touch.</div></div>
+<button type="button" style="background: #fff; border: 1px solid #d5dae1; border-radius: 5px; padding: 6px 12px; min-height: 36px; font-size: 11px; color: #1a2942">Run again</button>
+</div>
+<div role="table" aria-label="Verification" style="margin-top: 10px; border: 1px solid #e6e9ee; border-radius: 4px">
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 140px 140px; background: #f7f8fa; border-bottom: 1px solid #e6e9ee"><div role="columnheader" style="padding: 9px 12px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #3a4a60">Step</div><div role="columnheader" style="padding: 9px 12px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #3a4a60; text-align: right">Base</div><div role="columnheader" style="padding: 9px 12px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #3a4a60; text-align: right">Idiosyncratic</div></div>
+<sc-for list="{{ m.steps }}" as="r" hint-placeholder-count="6">
+<div role="row" style="display: grid; grid-template-columns: minmax(0, 1fr) 140px 140px; border-bottom: 1px solid #eceef1; align-items: center"><div role="cell" style="padding: 10px 12px; font-size: 11px">{{ r.t }}</div><div role="cell" style="padding: 10px 12px; text-align: right"><span style="{{ m.donePill }}">Done</span></div><div role="cell" style="padding: 10px 12px; text-align: right"><span style="{{ m.donePill }}">Done</span></div></div>
+</sc-for>
+</div>
+</div>
+<div style="border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
+<div style="font-size: 14px; font-weight: 600">Run record</div>
+<sc-for list="{{ m.runCards }}" as="c" hint-placeholder-count="1">
+<div role="table" aria-label="{{ c.title }}" style="margin-top: 10px; border: 1px solid #e6e9ee; border-radius: 4px">
+<sc-for list="{{ c.rows }}" as="r" hint-placeholder-count="4">
+<div role="row" style="display: grid; grid-template-columns: 220px minmax(0, 1fr); border-bottom: 1px solid #eceef1; align-items: center">
+<div role="cell" style="padding: 10px 12px; font-size: 11px; color: #3a4a60">{{ r.k }}</div>
+<div role="cell" style="padding: 10px 12px; font-size: 11px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><sc-if value="{{ r.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ r.href }}" style="color: #1f4f75; font-weight: 600; text-decoration: underline; text-underline-offset: 2px">{{ r.v }}</a></sc-if><sc-if value="{{ r.isText }}" hint-placeholder-val="{{ true }}"><span style="{{ r.sx }}">{{ r.v }}</span></sc-if><sc-if value="{{ r.isPill }}" hint-placeholder-val="{{ false }}"><span style="{{ r.pillStyle }}">{{ r.pill }}</span></sc-if></div>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ m.tabResults }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px">
+<div style="font-size: 11px; color: #4a5a70">Results of {{ m.nameB }}: the project&rsquo;s positions with the assumption changes applied. A what-if is not for reporting. See the Comparison tab for the difference from {{ m.crumbA }}.</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ m.kpis }}" as="k" hint-placeholder-count="4">
+<div style="{{ k.style }}"><div style="font-size: 11px; color: #3a4a60">{{ k.label }}</div><div style="margin-top: 6px; font-size: 22px; font-weight: 700; display: flex; gap: 6px; align-items: center; flex-wrap: wrap">{{ k.value }}<span style="{{ k.chipStyle }}">{{ k.chip }}</span></div><div style="margin-top: 4px; font-size: 10px; color: #4a5a70">{{ k.sub }}</div></div>
+</sc-for>
+</div>
+<div style="border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
+<div style="font-size: 14px; font-weight: 600">Ratio by horizon</div>
+<div role="table" aria-label="Ratio by horizon" style="margin-top: 10px; border: 1px solid #e6e9ee; border-radius: 4px">
+<div role="row" style="display: grid; grid-template-columns: 110px repeat(6, minmax(0, 1fr)); background: #f7f8fa; border-bottom: 1px solid #e6e9ee">
+<div role="columnheader" style="padding: 9px 8px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: #3a4a60">Ratio</div>
+<sc-for list="{{ m.hz }}" as="h" hint-placeholder-count="6"><div role="columnheader" style="padding: 9px 4px; font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: #3a4a60; text-align: right">{{ h }}</div></sc-for>
+</div>
+<div role="row" style="display: grid; grid-template-columns: 110px repeat(6, minmax(0, 1fr)); border-bottom: 1px solid #eceef1; align-items: center">
+<div role="cell" style="padding: 9px 8px; font-size: 11px; font-weight: 600">{{ m.bShort }}</div>
+<sc-for list="{{ m.hzB }}" as="v" hint-placeholder-count="6"><div role="cell" style="padding: 9px 4px; font-size: 11px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600">{{ v.t }}</div></sc-for>
+</div>
+<div role="row" style="display: grid; grid-template-columns: 110px repeat(6, minmax(0, 1fr)); align-items: center">
+<div role="cell" style="padding: 9px 8px; font-size: 11px; color: #4a5a70">Result</div>
+<sc-for list="{{ m.hzB }}" as="v" hint-placeholder-count="6"><div role="cell" style="padding: 9px 4px; text-align: right"><span style="{{ v.chipStyle }}">{{ v.chip }}</span></div></sc-for>
+</div>
+</div>
+<div style="margin-top: 10px; font-size: 11px; color: #4a5a70">Limits: breach below the lower line, trigger below the upper line.</div>
+</div>
+<div style="border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
+<div style="display: flex; gap: 18px; flex-wrap: wrap; font-size: 11px; color: #3a4a60; margin-bottom: 6px">
+<span><span style="display: inline-block; width: 18px; height: 3px; background: #1f9d55; vertical-align: middle; margin-right: 6px"></span>Cumulative resources</span>
+<span><span style="display: inline-block; width: 18px; height: 0; border-top: 3px dashed #6d3fc0; vertical-align: middle; margin-right: 6px"></span>Net outflows</span>
+</div>
+<svg role="img" aria-label="Cumulative resources against net outflows by horizon for the what-if, $M, axis from 0" viewBox="0 0 1100 290" style="width: 100%; height: auto; display: block">
+<g stroke="#e6e9ee" stroke-width="1"><line x1="70" y1="20" x2="1070" y2="20"></line><line x1="70" y1="75" x2="1070" y2="75"></line><line x1="70" y1="130" x2="1070" y2="130"></line><line x1="70" y1="185" x2="1070" y2="185"></line></g>
+<line x1="70" y1="240" x2="1070" y2="240" stroke="#8a95a5" stroke-width="1"></line>
+<g font-size="11" fill="#4a5a70" text-anchor="end"><text x="62" y="244">0</text><text x="62" y="189">1,100</text><text x="62" y="134">2,200</text><text x="62" y="79">3,300</text><text x="62" y="24">4,400</text></g>
+<g font-size="11" fill="#4a5a70" text-anchor="middle"><text x="70" y="262">Overnight</text><text x="270" y="262">7-day</text><text x="470" y="262">30-day</text><text x="670" y="262">90-day</text><text x="870" y="262">180-day</text><text x="1070" y="262">1-year</text></g>
+<polygon points="{{ m.chart.area }}" fill="#1f9d55" fill-opacity="0.10"></polygon>
+<polyline points="{{ m.chart.res }}" fill="none" stroke="#1f9d55" stroke-width="2.5"></polyline>
+<polyline points="{{ m.chart.outB }}" fill="none" stroke="#6d3fc0" stroke-width="2.5" stroke-dasharray="7 5"></polyline>
+</svg>
+<div style="font-size: 10px; color: #4a5a70">$M. The vertical axis starts at 0.</div>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ m.tabChanges }}" hint-placeholder-val="{{ true }}">
 <div style="padding: 16px 24px 24px; display: flex; flex-direction: column; gap: 16px">
 <div style="border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
@@ -123,7 +236,7 @@ input:focus-visible,select:focus-visible{outline:2px solid #2f6690;outline-offse
 </div>
 </div>
 <div style="margin-top: 10px; background: #e3f1e9; border: 1px solid #c4e1d1; border-radius: 6px; padding: 9px 14px; font-size: 11px; color: #1f5c3d">{{ m.syncNote }}</div>
-<div style="margin-top: 10px; font-size: 11px; color: #4a5a70">{{ m.headline }} <span style="color: #1f4f75">See the Compare tab for the tables and the chart.</span></div>
+<div style="margin-top: 10px; font-size: 11px; color: #4a5a70">{{ m.headline }} <span style="color: #1f4f75">See the Comparison tab for the tables and the chart.</span></div>
 </div>
 </div>
 </sc-if>
@@ -287,7 +400,7 @@ sRow('Lowest ratio', pc(aR[low(aR)]) + ' (' + HZ[low(aR)] + ')', pc(bR[low(bR)])
 const x = (i) => 70 + i * 200, y = (v) => 240 - (v / 4400) * 220;
 const pts = (arr) => arr.map((v, i) => x(i) + ',' + y(v).toFixed(1)).join(' ');
 const chart = { res: pts(bRes), outA: pts(aOut), outB: pts(bOut), area: pts(bRes) + ' ' + x(5) + ',240 ' + x(0) + ',240' };
-const nameA = run ? 'ILST 2026-12-01' : 'Q3 2026 Quarterly ILST', nameB = run ? 'ILST 2026-11-30' : 'What-if 4';
+const nameA = run ? 'ILST 2026-12-01' : 'Q3 2026 Quarterly ILST', nameB = run ? 'ILST 2026-11-30' : ((S.wiName !== undefined && S.wiName.trim()) ? S.wiName.trim() : 'What-if 4');
 const addCh = (c) => this.setState({ ch: ch.concat([c]) });
 const mkQ = (q, kind) => ({ label: q.label, used: !!used[q.id], add: () => addCh({ qa: q.id, table: q.table, leaf: q.leaf, change: q.change, was: q.was, now: q.now, delta: q.delta, ow: q.ow, rs: q.rs, rec: q.rec, ap: q.ap, effect: kind }),
 style: 'border-radius:5px;padding:6px 12px;min-height:34px;font-size:11px;background:#fff;border:1px solid ' + (used[q.id] ? '#d5dae1' : (kind === 'Stress' ? '#e8b48a' : '#9fd1b4')) + ';color:' + (used[q.id] ? '#9aa4b2' : (kind === 'Stress' ? '#b3560f' : '#1f5c3d')) + ';' });
@@ -307,14 +420,64 @@ addCh({ ap: { table: nf.table === 'Runoff' ? 'Deposit runoff' : nf.table, leaf: 
 };
 const chRows = ch.map((c, i) => ({ n: String(i + 1), table: c.table, leaf: c.leaf, change: c.change, effect: c.effect, effStyle: 'font-size:11px;border-radius:10px;padding:2px 10px;border:1px solid ' + (c.effect === 'Relief' ? '#9fd1b4' : '#e8b48a') + ';color:' + (c.effect === 'Relief' ? '#1f5c3d' : '#b3560f') + ';', recalc: c.rec === 'Recalculates' ? 'Recalculates (~20 s)' : 'Instant', recStyle: 'font-size:11px;font-weight:600;border-radius:10px;padding:2px 10px;' + (c.rec === 'Recalculates' ? 'background:#fdf0d5;color:#7a4b00;' : 'background:#e3f1e9;color:#1f5c3d;'), remove: () => this.setState({ ch: ch.filter((_, j) => j !== i) }) }));
 const n = ch.length;
+
+const editing = !!S.wiEdit, draft = S.wiDraft !== undefined ? S.wiDraft : nameB, canSave = draft.trim().length > 0;
+const kvT = (k, v, o) => Object.assign({ k: k, v: v, isLink: false, href: '', isText: true, sx: '', isPill: false, pill: '', pillStyle: '' }, o || {});
+const kvL = (k, v, href) => kvT(k, v, { isLink: true, href: href, isText: false });
+const PILL = (c) => 'font-size:11px;font-weight:600;border-radius:10px;padding:2px 10px;' + c;
+const kvP = (k, t, c) => kvT(k, '', { isText: false, isPill: true, pill: t, pillStyle: PILL(c) });
+const wiExtra = {
+nameView: !editing, nameEdit: editing, nameSaved: !!S.wiSaved && !editing, draftVal: draft, saveDis: !canSave,
+saveStyle: 'border: 0; border-radius: 5px; padding: 8px 14px; min-height: 36px; font-size: 11px; font-weight: 600; color: #fff; background: ' + (canSave ? '#1a2942' : '#8592a4'),
+startEdit: () => this.setState({ wiEdit: true, wiDraft: nameB, wiSaved: false }),
+cancelEdit: () => this.setState({ wiEdit: false, wiDraft: undefined }),
+onDraft: (e) => this.setState({ wiDraft: e.target.value }),
+saveName: () => { if (!canSave) return; this.setState({ wiName: draft.trim(), wiEdit: false, wiDraft: undefined, wiSaved: true }); },
+setCards: [
+{ title: 'Versions', desc: 'A what-if uses the same versions as its project, except the assumptions, which are its own what-if version. They cannot be changed here.', rows: [
+kvT('Chart of accounts', 'V3 \u00b7 same as ' + nameA),
+kvT('Assumptions', nameB + ' \u00b7 what-if version of Release R3' + (n ? ' \u00b7 ' + n + ' change' + (n === 1 ? '' : 's') : ' \u00b7 no changes yet')),
+kvT('Entities', 'V2 \u00b7 same as ' + nameA),
+kvT('Limits & Triggers', 'V3 \u00b7 same as ' + nameA)
+] },
+{ title: 'Data and run', desc: 'The same as the project it was opened from. A what-if never has data of its own.', rows: [
+kvL('Opened from', nameA, 'ProjectSettings.dc.html'),
+kvT('As-of date', '2026-09-30'),
+kvT('Dataset', 'Snowflake data share \u00b7 Q3 2026 snapshot \u00b7 34 records \u00b7 loaded 2026-10-01'),
+kvT('Market data', '2026-09-30 \u00b7 load 06:01'),
+kvT('Run scope', 'Consolidated group (every entity)'),
+kvT('Scenarios', 'Base, Idiosyncratic')
+] },
+{ title: 'Run settings', desc: 'The same as the project.', rows: [
+kvT('Loan and MBS cash flows', 'Business-as-usual (prepayment on)'),
+kvT('Calculation', 'Liquidity gap cash flows on the current positions \u00b7 daily for the first 365 days, then monthly buckets \u00b7 every scenario back to back')
+] }
+],
+steps: ['M1 Contractual cash flows (calc engine)', 'M2 Apply tables', 'M3 Monetization walk', 'M4 Collateral link', 'M5 Checks', 'M6 Aggregate and measure'].map((t) => ({ t: t })),
+donePill: PILL('background:#dff3e6;color:#14502a;'),
+runCards: [{ title: 'Run record', rows: [
+kvT('Run ID', 'ILST-2026Q3-0007-WI4'),
+kvT('Started', '2026-10-02 11:05'),
+kvT('Versions used', 'Release R3 + ' + n + ' what-if change' + (n === 1 ? '' : 's') + ' \u00b7 Chart V3'),
+kvT('Dataset', 'Q3 2026 snapshot, 34 records (same as ' + nameA + ')'),
+kvL('Warnings', 'Yes: view the data warnings', 'ProjectWarnings.dc.html'),
+kvP('Status', 'Completed', 'background:#dff3e6;color:#14502a;')
+] }],
+kpis: [
+{ label: '30-day ratio', value: pc(bR[2]), chip: stat(bR[2], 2), chipStyle: chip(stat(bR[2], 2)).replace('margin-left:6px;', ''), sub: 'Idiosyncratic \u00b7 consolidated group' },
+{ label: 'Survival horizon', value: sv(bR), chip: '', chipStyle: 'display:none;', sub: 'First horizon below 100%' },
+{ label: 'Changes applied', value: String(n), chip: '', chipStyle: 'display:none;', sub: 'Assumption changes in ' + nameB },
+{ label: 'Lowest ratio', value: pc(bR[low(bR)]), chip: '', chipStyle: 'display:none;', sub: HZ[low(bR)] }
+].map((k) => Object.assign(k, { style: 'border: 1px solid #eceef1; border-radius: 8px; padding: 14px; background: #fff;' }))
+};
 const m = {
 isWi: !run, nameB: nameB, crumbA: nameA, kindLabel: run ? 'Comparison' : 'What-If', crumbTail: run ? 'Comparison with ' + nameB : nameB, showB: run, pairStyle: run ? 'margin: 16px 24px 0; display: grid; grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); align-items: stretch' : 'margin: 16px 24px 0; display: grid; grid-template-columns: minmax(0, 1fr); align-items: stretch', childNote: run ? 'This comparison is a child of both. Open it from either one. It shows only what differs.' : 'This what-if is a child of the project. It shows only what differs.', title: nameA + ' vs ' + nameB,
 pill: run ? 'Run comparison' : 'What-if', pillStyle: 'font-size:11px;font-weight:600;border-radius:10px;padding:2px 10px;' + (run ? 'background:#e8f1fa;color:#1f4f75;' : 'background:#fff;color:#1f4f75;border:1px dashed #2f6690;'),
 sub: run ? 'Today\u2019s run against yesterday\u2019s: assumptions, positions and results, differences only' : 'The project against its what-if project: same positions, so the assumptions and the results are what differ',
 a: run ? { kind: 'Project \u00b7 today', name: nameA + ' (today)', meta: 'Complete \u00b7 as-of 2026-12-01 \u00b7 Release R3', open: 'Open project' } : { kind: 'Project', name: nameA, meta: 'Complete \u00b7 as-of 2026-09-30 \u00b7 Release R3 (Production)', open: 'Open project' },
 b: run ? { kind: 'Project \u00b7 yesterday', name: nameB + ' (yesterday)', meta: 'Attested \u00b7 as-of 2026-11-30 \u00b7 Release R2 (superseded)', open: 'Open project', style: 'position: relative; border: 1px solid #d5dae1; border-radius: 8px; padding: 12px 52px 12px 14px; background: #fff' } : { kind: 'What-if Project', name: nameB, meta: 'Opened from ' + nameA + ' \u00b7 not for reporting \u00b7 assumption set ' + nameB, open: 'Open what-if project', style: 'position: relative; border: 1px dashed #2f6690; border-radius: 8px; padding: 12px 52px 12px 14px; background: #fff' },
-tabs: (run ? [['compare', 'Compare'], ['assump', 'Assumptions'], ['pos', 'Positions']] : [['changes', 'Changes' + (n ? ' (' + n + ')' : '')], ['compare', 'Compare'], ['assump', 'Assumptions']]).map((t) => ({ label: t[1], on: tab === t[0], pick: () => this.setState({ tab: t[0] }), style: 'background:none;border:0;border-bottom:2px solid ' + (tab === t[0] ? '#1a2942' : 'transparent') + ';margin-bottom:-1px;padding:12px 0 10px;min-height:44px;font-size:12px;color:' + (tab === t[0] ? '#1a2942' : '#4a5a70') + ';' + (tab === t[0] ? 'font-weight:700;' : '') })),
-tabChanges: !run && tab === 'changes', tabCompare: tab === 'compare', headline: '30-day ratio ' + pc(aR[2]) + ' standard, ' + pc(bR[2]) + ' with these changes (' + stat(bR[2], 2) + '). Survival horizon ' + sv(bR) + '.', tabAssump: tab === 'assump', tabPos: run && tab === 'pos',
+tabs: (run ? [['compare', 'Compare'], ['assump', 'Assumptions'], ['pos', 'Positions']] : [['settings', 'Settings'], ['changes', 'Changes' + (n ? ' (' + n + ')' : '')], ['assump', 'Assumptions'], ['run', 'Run'], ['results', 'Results'], ['compare', 'Comparison']]).map((t) => ({ label: t[1], on: tab === t[0], pick: () => this.setState({ tab: t[0] }), style: 'background:none;border:0;border-bottom:2px solid ' + (tab === t[0] ? '#1a2942' : 'transparent') + ';margin-bottom:-1px;padding:12px 0 10px;min-height:44px;font-size:12px;color:' + (tab === t[0] ? '#1a2942' : '#4a5a70') + ';' + (tab === t[0] ? 'font-weight:700;' : '') })),
+tabChanges: !run && tab === 'changes', tabSettings: !run && tab === 'settings', tabRun: !run && tab === 'run', tabResults: !run && tab === 'results', tabCompare: tab === 'compare', headline: '30-day ratio ' + pc(aR[2]) + ' standard, ' + pc(bR[2]) + ' with these changes (' + stat(bR[2], 2) + '). Survival horizon ' + sv(bR) + '.', tabAssump: tab === 'assump', tabPos: run && tab === 'pos',
 stress: QA.stress.map((q) => mkQ(q, 'Stress')), relief: QA.relief.map((q) => mkQ(q, 'Relief')),
 chHeads: ['#', 'Table', 'Leaf', 'Change', 'Effect', 'Recalculation', ''].map((t) => ({ t: t })), chRows: chRows, noChanges: n === 0, nf: nf,
 syncNote: n ? ('Saved to ' + nameB + ': ' + n + ' assumption change' + (n === 1 ? '' : 's') + (n === 1 ? ' now sits' : ' now sit') + ' in its Assumptions tab, compared with Release R3. Remove a change here and it is removed there.') : ('Changes you add here are saved to the assumptions of ' + nameB + ' at the same time.'),
@@ -330,6 +493,7 @@ noAs: !run && n === 0,
 posHeads: [['Account', 'left'], ['2026-11-30', 'right'], ['2026-12-01', 'right'], ['Change', 'right']].map((h) => ({ t: h[0], al: h[1] })),
 posRows: [['Cash at the Fed', 480, 500], ['Treasuries, AFS', 1180, 1210], ['Retail deposits, insured', 6150, 6090], ['FHLB advances', 1200, 1100]].map((r) => ({ n: r[0], a: fm(r[1]), b: fm(r[2]), d: sg(r[2] - r[1]) }))
 };
+if (!run) Object.assign(m, wiExtra);
 return { m: m };
 }
 }
