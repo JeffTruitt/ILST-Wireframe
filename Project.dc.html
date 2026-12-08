@@ -133,10 +133,18 @@ button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
 <div style="margin-top: 16px; display: flex; gap: 14px 32px; flex-wrap: wrap; align-items: flex-end">
 <div>
 <label for="res-scen" style="display: block; font-size: 11px; color: #4a5a70; margin-bottom: 4px">Scenario</label>
-<select id="res-scen" onChange="{{ onScen }}" style="min-height: 34px; padding: 6px 10px; border: 1px solid #b7c0cc; border-radius: 5px; font-family: inherit; font-size: 12px; color: #1a2942; background: #fff; min-width: 200px">
+<select id="res-scen" onChange="{{ onScen }}" disabled="{{ scenDis }}" style="min-height: 34px; padding: 6px 10px; border: 1px solid #b7c0cc; border-radius: 5px; font-family: inherit; font-size: 12px; color: {{ scenInk }}; background: {{ scenBg }}; min-width: 200px">
 <sc-for list="{{ scenOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.id }}" selected="{{ o.on }}" disabled="{{ o.dis }}">{{ o.label }}</option></sc-for>
 </select>
 </div>
+<sc-if value="{{ hzSel }}" hint-placeholder-val="{{ true }}">
+<div>
+<label for="res-hz" style="display: block; font-size: 11px; color: #4a5a70; margin-bottom: 4px">Horizon</label>
+<select id="res-hz" onChange="{{ onHz }}" style="min-height: 34px; padding: 6px 10px; border: 1px solid #b7c0cc; border-radius: 5px; font-family: inherit; font-size: 12px; color: #1a2942; background: #fff; min-width: 140px">
+<sc-for list="{{ hzOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.id }}" selected="{{ o.on }}">{{ o.label }}</option></sc-for>
+</select>
+</div>
+</sc-if>
 <div style="position: relative">
 <div id="res-ent-l" style="font-size: 11px; color: #4a5a70; margin-bottom: 4px">Entity</div>
 <button type="button" aria-haspopup="true" aria-expanded="{{ entOpen }}" aria-labelledby="res-ent-l res-ent-b" onClick="{{ toggleEntPanel }}" style="min-height: 34px; min-width: 260px; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 10px; border: 1px solid #b7c0cc; border-radius: 5px; font-family: inherit; font-size: 12px; color: #1a2942; background: #fff; text-align: left"><span id="res-ent-b">{{ entLabel }}</span><span aria-hidden="true" style="font-size: 9px">&#709;</span></button>
@@ -304,7 +312,7 @@ button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
 <div role="cell" style="padding: 9px 10px; font-size: 11px; line-height: 15px; display: flex; align-items: center; justify-content: {{ c.jc }}; font-variant-numeric: tabular-nums; {{ c.sx }}">
 <sc-if value="{{ c.isPill }}" hint-placeholder-val="{{ false }}"><span style="{{ c.pillStyle }}">{{ c.t }}</span></sc-if>
 <sc-if value="{{ c.isText }}" hint-placeholder-val="{{ true }}"><span>{{ c.t }}</span></sc-if>
-<sc-if value="{{ c.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ c.href }}" style="color: #1f4f75; font-weight: 600; text-decoration: underline; text-underline-offset: 2px">{{ c.t }} <span aria-hidden="true">&#8599;</span></a></sc-if>
+<sc-if value="{{ c.isBtn }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ c.click }}" style="background: none; border: 0; padding: 0; min-height: 28px; font-size: 12px; font-weight: 600; color: #1f4f75; text-decoration: underline; text-underline-offset: 2px; text-align: left">{{ c.t }}</button></sc-if><sc-if value="{{ c.isLink }}" hint-placeholder-val="{{ false }}"><a href="{{ c.href }}" style="color: #1f4f75; font-weight: 600; text-decoration: underline; text-underline-offset: 2px">{{ c.t }} <span aria-hidden="true">&#8599;</span></a></sc-if>
 </div>
 </sc-for>
 </div>
@@ -399,7 +407,7 @@ const subs = SUBS.map((s) => ({
 label: s[1], on: sub === s[0], dot: s[2], pick: () => this.setState({ sub: s[0] }),
 style: 'background:none;border:0;border-bottom:2px solid ' + (sub === s[0] ? '#1a2942' : 'transparent') + ';padding:12px 0 10px;min-height:40px;font-size:11px;color:' + (sub === s[0] ? '#1a2942' : '#4a5a70') + ';' + (sub === s[0] ? 'font-weight:700;' : '')
 }));
-const T = (t, o) => Object.assign({ t: t, isText: true, isPill: false, isLink: false, href: '', jc: 'flex-start', sx: '', pillStyle: '' }, o || {});
+const T = (t, o) => Object.assign({ t: t, isText: true, isPill: false, isLink: false, isBtn: false, click: null, href: '', jc: 'flex-start', sx: '', pillStyle: '' }, o || {});
 const LK = (t, href) => T(t, { isText: false, isLink: true, href: href });
 const N = (t) => T(t, { jc: 'flex-end' });
 const PLR = (t) => PL(t, 'ok');
@@ -409,6 +417,7 @@ const R = (cells) => ({ cells: cells });
 const fmt = (v) => v.toLocaleString('en-US', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const kp = (l, v, h, bad) => ({ l: l, v: v, h: h, c: bad ? '#7a4b00' : '#1a2942', style: 'border:1px solid ' + (bad ? '#f0dca8' : '#eceef1') + ';background:' + (bad ? '#fff8e8' : '#fff') + ';border-radius:8px;padding:12px 14px' });
 const kpis = [kp('Records loaded', '34', ''), kp('Mapped to the chart', '33', ''), kp('Unmapped (excluded)', '1', '$12.0M', true), kp('Chart leaves with data', '23', ''), kp('Known future flows', '3', '')];
+let rvSub = '', rvScen = '', rvOv = false, rvHz = 2, rvHZ = [];
 let blocks = [], note = '', cards = [], rkpis = [], scenOpts = [], rsubs = [], rIntro = '', showRes = false;
 const vrow = (type, ver, href, st) => ({ type: type, ver: ver, href: href || '', isLink: !!href, noLink: !href, status: st, pillStyle: pill(hist ? 'mute' : 'ok') });
 const stt = hist ? 'Superseded' : 'Production';
@@ -532,55 +541,43 @@ plotOptions: { bar: { borderWidth: 0, borderRadius: 2, pointPadding: 0.12, group
 series: [{ name: title, color: '#4682B4', data: rows.map((r) => ({ y: Math.abs(r.v), val: r.val })) }] });
 return C({ title: title, desc: desc, h: h, key: title, hc: cfg });
 };
-const RS = ['overview', 'walk', 'cash', 'break', 'monet'];
+const RS = ['overview', 'scenario', 'walk', 'cash', 'break', 'monet'];
 const rsub = RS.indexOf(S.rsub) >= 0 ? S.rsub : (RS.indexOf(P.sub) >= 0 ? P.sub : 'overview');
-const SCEN_IDS = ['all', 'base', 'idio', 'both'];
-const scen = rsub !== 'overview' ? 'idio' : (SCEN_IDS.indexOf(S.scen) >= 0 ? S.scen : (SCEN_IDS.indexOf(P.scen) >= 0 ? P.scen : 'all'));
+const SC = [['base', 'Base'], ['idio', 'Idiosyncratic'], ['mw', 'Market-wide'], ['cb', 'Combined']];
+const SCN = {}; SC.forEach((x) => { SCN[x[0]] = x[1]; });
+const isOv = rsub === 'overview'; rvOv = isOv;
+const scen = isOv ? 'all' : (SCN[S.scen] ? S.scen : (SCN[P.scen] ? P.scen : 'base'));
 const IDIO = { ratio: [117.15, 146.71, 101.00, 105.07, 97.39, 89.73], res: [928.5, 2395.9, 2479.9, 3403.3, 3403.3, 3403.3], out: [792.6, 1633.1, 2455.4, 3239.2, 3494.5, 3792.8], sur: [135.9, 762.8, 24.6, 164.1, -91.2, -389.5] };
-const MW = [127.80, 180.05, 128.75, 134.04, 123.05, 111.18], CB = [113.79, 138.03, 94.09, 97.73, 90.56, 83.41];
+const MW = [127.80, 180.05, 128.75, 134.04, 123.05, 111.18], CB = [113.79, 138.03, 94.09, 97.73, 90.56, 83.41], BASEQ = [180.53, 559.74, 716.46, 712.71, 539.57, 361.14];
 const GREEN = '#2E7D52', RED = '#B84040', NAVY = '#4682B4', STEEL = '#7BA7D4';
-const SLAB = { all: 'All', base: 'Base', idio: 'Idiosyncratic', both: 'Both (Base and Idiosyncratic)' };
-scenOpts = SCEN_IDS.map((id) => ({ id: id, label: SLAB[id], on: scen === id, dis: rsub !== 'overview' && id !== 'idio' }));
-const RLAB = { overview: 'Overview', walk: 'Liquidity walk', cash: 'Cash flows over time', break: 'Breakdown', monet: 'Monetization' };
+const SDAT = (() => {
+const mk = (ratio, f) => { const res = IDIO.res.map((v) => v * f); const out = res.map((v, i) => v / (ratio[i] / 100)); return { ratio: ratio, res: res, out: out, sur: res.map((v, i) => v - out[i]) }; };
+return { base: Object.assign(mk(BASEQ, 0.978), { surv: '> 1 year', color: '#29404E' }), idio: Object.assign({ surv: 'day 138', color: '#4682B4' }, IDIO), mw: Object.assign(mk(MW, 1), { surv: '> 1 year', color: '#7BA7D4' }), cb: Object.assign(mk(CB, 1), { surv: 'day 27', color: '#B84040' }) };
+})();
+const SLAB = SCN;
+scenOpts = isOv ? [{ id: 'all', label: 'All scenarios', on: true, dis: false }] : SC.map((x) => ({ id: x[0], label: x[1], on: scen === x[0], dis: false }));
+const hzi = (S.hz !== undefined && +S.hz >= 0 && +S.hz < 6) ? +S.hz : 2;
+rvHZ = HZ; rvHz = hzi; rvSub = rsub; rvScen = scen;
+const RLAB = { overview: 'Overview', scenario: 'Scenario', walk: 'Liquidity walk', cash: 'Cash flows over time', break: 'Breakdown', monet: 'Monetization' };
 rsubs = RS.map((id) => ({ label: RLAB[id], on: rsub === id, pick: () => this.setState({ rsub: id }),
 style: 'background:none;border:0;border-bottom:2px solid ' + (rsub === id ? '#1a2942' : 'transparent') + ';padding:12px 0 10px;min-height:40px;font-size:12px;color:' + (rsub === id ? '#1a2942' : '#4a5a70') + ';' + (rsub === id ? 'font-weight:700;' : '') }));
 showRes = true;
-if (rsub === 'overview' && scen !== 'idio') {
-const BASE = { ratio: [180.53, 559.74, 716.46, 712.71, 539.57, 361.14] };
-if (scen === 'all') {
-rIntro = 'Every scenario side by side. Pick a scenario above to open it in detail.';
-rkpis = [kp('Stress scenarios in breach', '2 of 3', '30-day horizon', true), kp('Lowest 30-day ratio', '94.09%', 'Combined', true), kp('Largest 30-day shortfall', '−155.9', '$M · Combined', true), kp('Shortest survival horizon', 'day 27', 'Combined'), kp('Base 30-day ratio', '716.46%', 'Not tested against limits')];
-cards = [mkLine('Ratio by horizon', 'Cumulative resources divided by cumulative net outflows. The Base scenario (180% to 716%) is in the table below, not on this axis.', 'Ratio by horizon for the Idiosyncratic, Market-wide and Combined scenarios, axis from 0', [{ name: 'Idiosyncratic', vals: IDIO.ratio, color: "#4682B4" }, { name: 'Market-wide', vals: MW, color: "#29404E" }, { name: 'Combined', vals: CB, color: "#A8873B", dash: '7 5' }], 200, ['50%', '100%', '150%', '200%'], { v: 100, t: '100%: resources equal outflows' })];
-} else if (scen === 'base') {
-rIntro = 'Base scenario. Not tested against limits, so there is no breach or trigger.';
-rkpis = [kp('30-day ratio', '716.46%', 'Not tested against limits'), kp('30-day resources', '$2,425.0M', ''), kp('30-day net outflows', '$338.5M', ''), kp('30-day surplus', '$2,086.5M', ''), kp('Survival horizon', '> 1 year', '')];
-cards = [mkLine('Ratio by horizon', 'Cumulative resources divided by cumulative net outflows, Base scenario.', 'Ratio by horizon for the Base scenario, axis from 0', [{ name: 'Base', vals: BASE.ratio, color: "#29404E" }], 800, ['200%', '400%', '600%', '800%'], { v: 100, t: '100%: resources equal outflows' })];
-} else {
-rIntro = 'Base and Idiosyncratic side by side. The axis runs to 800% to fit Base, so the Idiosyncratic line sits low on it.';
-rkpis = [kp('Idiosyncratic 30-day ratio', '101.00%', 'Limit 110% · Breach', true), kp('Idiosyncratic 30-day surplus', '$24.6M', ''), kp('Idiosyncratic survival horizon', '138 days', ''), kp('Base 30-day ratio', '716.46%', 'Not tested against limits'), kp('Base survival horizon', '> 1 year', '')];
-cards = [mkLine('Ratio by horizon', 'Cumulative resources divided by cumulative net outflows, Base and Idiosyncratic scenarios.', 'Ratio by horizon for the Base and Idiosyncratic scenarios, axis from 0', [{ name: 'Idiosyncratic', vals: IDIO.ratio, color: "#4682B4" }, { name: 'Base', vals: BASE.ratio, color: "#29404E" }], 800, ['200%', '400%', '600%', '800%'], { v: 100, t: '100%: resources equal outflows' })];
-}
-const want = (k) => scen === 'all' || (scen === 'both' && (k === 'idio' || k === 'base')) || scen === k;
-const pick = (arr) => arr.filter((x) => want(x[0])).map((x) => x[1]);
+const BT = (t, fn) => T(t, { isText: false, isBtn: true, click: fn });
+const goScen = (id) => () => this.setState({ rsub: 'scenario', scen: id });
+const pcs = (v) => M(v, 2) + '%';
+if (rsub === 'overview') {
+rIntro = 'Every scenario side by side. Open a scenario to see it in detail.';
+cards = [mkLine('Ratio by scenario', 'Cumulative resources divided by cumulative net outflows, every scenario. The axis starts at 0.', 'Ratio by scenario across horizons, axis from 0', SC.map((x) => ({ name: x[1], vals: SDAT[x[0]].ratio, color: SDAT[x[0]].color })), 800, ['200%', '400%', '600%', '800%'], { v: 100, t: '100%: resources equal outflows' })];
 blocks = [
-{ title: (scen === 'all' ? 'Every scenario' : scen === 'base' ? 'Base scenario' : 'Base and Idiosyncratic') + ' · 30 days', desc: 'The headline ratio against its limit, for each scenario.', hasDesc: true, hasHead: true, grid: 'minmax(140px, 1.2fr) repeat(2, minmax(0, 1fr)) 110px 120px minmax(0, 1fr) minmax(0, 1fr)', head: [H('Scenario'), H('Resources', 'right'), H('Net outflows', 'right'), H('Ratio', 'right'), H('vs limit'), H('Surplus', 'right'), H('Survival horizon', 'right')], rows: pick([
-['idio', R([T('Idiosyncratic', { sx: 'font-weight:600;' }), N('2,479.9'), N('2,455.4'), N('101.00%'), PL('Breach', 'bad'), N('24.6'), N('day 138')])],
-['mw', R([T('Market-wide', { sx: 'font-weight:600;' }), N('2,479.9'), N('1,926.2'), N('128.75%'), PL('OK', 'ok'), N('553.8'), N('> 1 year')])],
-['cb', R([T('Combined', { sx: 'font-weight:600;' }), N('2,479.9'), N('2,635.8'), N('94.09%'), PL('Breach', 'bad'), N('−155.9'), N('day 27')])],
-['base', R([T('Base', { sx: 'font-weight:600;' }), N('2,425.0'), N('338.5'), N('716.46%'), PL('Not tested', 'mute'), N('2,086.5'), N('> 1 year')])]
-]) },
-{ title: 'Ratio by horizon', desc: '', hasDesc: false, hasHead: true, grid: 'minmax(140px, 1.2fr) repeat(6, minmax(0, 1fr))', head: [H('Scenario')].concat(HZ.map((x) => H(x, 'right'))), rows: pick([
-['idio', R([T('Idiosyncratic')].concat(IDIO.ratio.map((v) => N(M(v, 2) + '%'))))],
-['mw', R([T('Market-wide')].concat(MW.map((v) => N(M(v, 2) + '%'))))],
-['cb', R([T('Combined')].concat(CB.map((v) => N(M(v, 2) + '%'))))],
-['base', R([T('Base')].concat(BASE.ratio.map((v) => N(M(v, 2) + '%'))))]
-]) }
+{ title: 'Every scenario · ' + HZ[hzi], desc: 'Choose the horizon above. Open a scenario to see it in detail.', hasDesc: true, hasHead: true, grid: 'minmax(140px, 1.2fr) repeat(4, minmax(0, 1fr)) minmax(0, 1fr)', head: [H('Scenario'), H('Resources ($M)', 'right'), H('Net outflows ($M)', 'right'), H('Ratio', 'right'), H('Surplus ($M)', 'right'), H('Survival horizon', 'right')], rows: SC.map((x) => { const d = SDAT[x[0]]; return R([BT(x[1], goScen(x[0])), N(M(d.res[hzi])), N(M(d.out[hzi])), N(pcs(d.ratio[hzi])), N(M(d.sur[hzi])), N(d.surv)]); }) },
+{ title: 'Ratio by horizon', desc: '', hasDesc: false, hasHead: true, grid: 'minmax(140px, 1.2fr) repeat(6, minmax(0, 1fr))', head: [H('Scenario')].concat(HZ.map((x) => H(x, 'right'))), rows: SC.map((x) => R([BT(x[1], goScen(x[0]))].concat(SDAT[x[0]].ratio.map((v) => N(pcs(v)))))) }
 ];
-} else if (rsub === 'overview') {
-rIntro = 'Idiosyncratic scenario for Bank A. Headline measures, the ratio across horizons, and the flows between group entities.';
-rkpis = [kp('Overnight ratio', '117.15%', 'Limit 110% · trigger 115%'), kp('Overnight surplus', '$135.9M', ''), kp('Reg YY buffer check (30 days)', '−$55.4M', 'Below the buffer', true), kp('Survival horizon', '138 days', ''), kp('Intercompany in net outflows', '$500.0M', '')];
-cards = [mkLine('Ratio by horizon', 'Cumulative resources divided by cumulative net outflows, Idiosyncratic scenario.', 'Ratio by horizon for the Idiosyncratic scenario, axis from 0', [{ name: 'Idiosyncratic', vals: IDIO.ratio, color: "#4682B4" }], 200, ['50%', '100%', '150%', '200%'], { v: 100, t: '100%: resources equal outflows' })];
-blocks = [
+} else if (rsub === 'scenario') {
+const d = SDAT[scen];
+rIntro = SCN[scen] + ' scenario' + (scen === 'idio' ? ' for Bank A' : '') + '. Headline measures at 30 days and the ratio across horizons.';
+rkpis = [kp('30-day ratio', pcs(d.ratio[2]), ''), kp('30-day resources', '$' + M(d.res[2]) + 'M', ''), kp('30-day net outflows', '$' + M(d.out[2]) + 'M', ''), kp('30-day surplus', (d.sur[2] < 0 ? '−$' : '$') + M(Math.abs(d.sur[2])) + 'M', ''), kp('Survival horizon', d.surv, '')];
+cards = [mkLine('Ratio by horizon', 'Cumulative resources divided by cumulative net outflows, ' + SCN[scen] + ' scenario.', 'Ratio by horizon for the ' + SCN[scen] + ' scenario, axis from 0', [{ name: SCN[scen], vals: d.ratio, color: d.color }], scen === 'base' ? 800 : 200, scen === 'base' ? ['200%', '400%', '600%', '800%'] : ['50%', '100%', '150%', '200%'], { v: 100, t: '100%: resources equal outflows' })];
+blocks = scen !== 'idio' ? [] : [
 { title: 'Intercompany and external flows', desc: 'Flows between Bank A and the rest of the group that sit inside the net outflows.', hasDesc: true, hasHead: true, grid: 'minmax(0, 2fr) 70px minmax(0, 1fr) 120px', head: [H('Flow'), H('Day', 'right'), H('Counterparty'), H('$M', 'right')], rows: [
 R([T('Bank B pays in'), N('–'), T('Bank B'), N('150.0')]),
 R([T('Holdco pays in'), N('–'), T('Holdco'), N('200.0')]),
@@ -623,7 +620,7 @@ mkBars('Surplus or shortfall by horizon', '$M. Resources minus net outflows; bel
 ];
 const ST = ['ok', 'ok', 'bad', 'bad', 'bad', 'bad'];
 blocks = [
-{ title: 'By horizon', desc: '', hasDesc: false, hasHead: true, grid: 'minmax(120px, 1fr) repeat(4, minmax(0, 1fr)) 110px', head: [H('Horizon'), H('Cumulative resources', 'right'), H('Cumulative net outflows', 'right'), H('Surplus', 'right'), H('Ratio', 'right'), H('vs limit')], rows: HZ.map((h, i) => R([T(h), N(M(IDIO.res[i])), N(M(IDIO.out[i])), N(M(IDIO.sur[i])), N(M(IDIO.ratio[i], 2) + '%'), PL(ST[i] === 'ok' ? 'OK' : 'Breach', ST[i])])) }
+{ title: 'By horizon', desc: '', hasDesc: false, hasHead: true, grid: 'minmax(120px, 1fr) repeat(4, minmax(0, 1fr))', head: [H('Horizon'), H('Cumulative resources', 'right'), H('Cumulative net outflows', 'right'), H('Surplus', 'right'), H('Ratio', 'right')], rows: HZ.map((h, i) => R([T(h), N(M(IDIO.res[i])), N(M(IDIO.out[i])), N(M(IDIO.sur[i])), N(M(IDIO.ratio[i], 2) + '%')])) }
 ];
 } else if (rsub === 'break') {
 rIntro = 'Where the flows come from: each part of the balance sheet, by period. Amounts fall in the period shown and are not cumulative, except the last row.';
@@ -745,6 +742,7 @@ const cmpOptsAll = wi ? [['main', PARENT + ' (main project)'], ['prior', 'Q2 202
 const cmpSel = (S.cmp && cmpOptsAll.some((o) => o[0] === S.cmp)) ? S.cmp : cmpOptsAll[0][0];
 const selfNm = (nm === null ? p.name : (nm.trim() || p.name));
 const cmpPair = cmpSel === 'prior' ? { kind: 'run', na: selfNm, nb: 'Q2 2026 Quarterly ILST' } : (cmpSel === 'main' ? { kind: 'whatif', na: PARENT, nb: selfNm } : { kind: 'whatif', na: selfNm, nb: cmpSel === 'wi3' ? 'What-if 3' : 'What-if 4' });
+if (rvSub && rvSub !== 'overview' && rvSub !== 'scenario' && rvScen !== 'idio') rIntro += ' The example figures on this tab are for the Idiosyncratic scenario.';
 this._uid = this._uid || Math.random().toString(36).slice(2, 8);
 this._cards = cards;
 const ENT = [['grp', 'Consolidated group', 0, ['hold', 'bsub']], ['hold', 'Holdco', 1, []], ['bsub', 'Banking subsidiaries', 1, ['bankA', 'bankB']], ['bankA', 'Bank A (example bank)', 2, []], ['bankB', 'Bank B', 2, []]];
@@ -770,7 +768,7 @@ tabData: tab === 'data', tabAssump: tab === 'assumptions',
 tabs: tabs, notAssump: true, kindLabel: wi ? 'What-If' : 'Project', crumbParent: wi ? PARENT + ' / ' : '', nameHelp: wi ? 'The name is yours to change. It shows in the page title, What-If | name, and wherever the what-if is listed.' : 'The name is yours to change. It shows in the page title, Project | name, and wherever the project is listed.', runTitle: wi ? 'Run what-if' : 'Run project', runOnce: wi ? 'A what-if is run the same way as a project, and the project is not touched.' : 'A project is run once.', tabCompare: tab === 'compare', tabChangesEd: wi && tab === 'inputs' && isub === 'assumptions', tabInputs: tab === 'inputs', isubs: isubs, tabVers: tab === 'inputs' && isub === 'assumptions', versNote: wi ? 'The assumption tables are this what-if\u2019s own version. The chart of accounts and the scenarios are the project\u2019s.' : 'The versions this project is locked to for its assumptions.', versRows: [{ type: 'Assumption tables', ver: wi ? 'What-if version of Release R3' : p.relShort, href: hist ? 'AssumptionViewOnlyR2.dc.html' : 'AssumptionViewOnly.dc.html', status: wi ? 'What-if' : stt, pillStyle: wi ? pill('info') : pill(hist ? 'mute' : 'ok') }, { type: 'Chart of accounts', ver: hist ? 'V2' : 'V3', href: hist ? 'ChartViewOnlyV2.dc.html' : 'ChartViewOnly.dc.html', status: stt, pillStyle: pill(hist ? 'mute' : 'ok') }, { type: 'Scenarios', ver: hist ? 'V1' : 'V2', href: 'placeholder.html?n=Scenarios', status: 'Saved', pillStyle: pill('mute') }], parentName: PARENT, selfName: selfNm, cmpDesc: wi ? 'By default this what-if is compared with the project it was opened from. Choose another project to compare with.' : 'Compare this project with a what-if on it, or with a prior project.', cmpOpts: cmpOptsAll.map((o) => ({ id: o[0], label: o[1], on: o[0] === cmpSel })), onCmp: (e) => this.setState({ cmp: e.target.value }), cmpHint: 'Differences only. The assumptions that changed and the results that moved.', cmpIsPrior: cmpPair.kind === 'run', cmpIsWi: cmpPair.kind === 'whatif', cmpNa: cmpPair.na, cmpNb: cmpPair.nb,
 subs: subs, isCoa: sub === 'coa' && tab === 'data', coaVer: hist ? 'V2' : 'V3', coaNote: 'The chart of accounts this project is locked to (' + (hist ? 'Version 2' : 'Version 3') + '), with the balance each account carries from the loaded data as of ' + p.asof + '. Open an account group to see the leaves under it. Accounts with no balance show a dash.', isLoaded: sub === 'loaded' && tab === 'data', kpis: kpis, hasNote: !!note && tab === 'data', note: note, blocks: blocks,
 assumpVer: ver, yes: true, no: false,
-tabResults: showRes, entOpen: entOpen, entLabel: entLabel, entRows: entRows, entNoteOn: !entOnlyA, entNote: 'Figures below are the example data for Bank A. For several entities they will be the sum across the selected entities, with the flows between them netted.', toggleEntPanel: () => this.setState({ entOpen: !entOpen }), closeEntPanel: () => this.setState({ entOpen: false }), cards: cards, rkpis: rkpis, scenOpts: scenOpts, onScen: (e) => this.setState({ scen: e.target.value }), rsubs: rsubs, rIntro: rIntro,
+tabResults: showRes, entOpen: entOpen, entLabel: entLabel, entRows: entRows, entNoteOn: !entOnlyA, entNote: 'Figures below are the example data for Bank A. For several entities they will be the sum across the selected entities, with the flows between them netted.', toggleEntPanel: () => this.setState({ entOpen: !entOpen }), closeEntPanel: () => this.setState({ entOpen: false }), cards: cards, rkpis: rkpis, scenOpts: scenOpts, onScen: (e) => this.setState({ scen: e.target.value }), scenDis: !!rvOv, scenBg: rvOv ? '#eef0f3' : '#fff', scenInk: rvOv ? '#6b7a8d' : '#1a2942', hzSel: !!rvOv, hzOpts: rvHZ.map((h, i) => ({ id: String(i), label: h, on: i === rvHz })), onHz: (e) => this.setState({ hz: +e.target.value }), rsubs: rsubs, rIntro: rIntro,
 tabSettings: tab === 'settings', tabRun: tab === 'run', runLine: (hist ? 'ILST-2026Q2-0004' : 'ILST-2026Q3-0007') + ' \u00b7 ' + p.loaded + ' 18:42 \u00b7 every step done for every scenario', viewResults: () => this.setState({ tab: 'results' }), versions: versions, nameVal: (nm === null ? p.name : nm), nameView: !editingName, nameEdit: editingName, nameSaved: !!S.justSaved && !editingName, draftVal: draft, saveDis: !canSave, saveStyle: 'border: 0; border-radius: 5px; padding: 8px 14px; min-height: 36px; font-size: 11px; font-weight: 600; color: #fff; background: ' + (canSave ? '#1a2942' : '#8592a4'), startEdit: () => this.setState({ editing: true, draft: (nm === null ? p.name : nm), justSaved: false }), cancelEdit: () => this.setState({ editing: false, draft: undefined }), saveName: () => { if (!canSave) return; this.setState({ saved: draft.trim(), editing: false, draft: undefined, justSaved: true }); },
 onName: (e) => this.setState({ draft: e.target.value })
 };
