@@ -19,7 +19,6 @@
   var NAV = [
     { id: 'ws', label: 'Workspace', icon: 'grid', items: [
       { label: 'Projects', icon: 'folder', href: 'ProjectLibrary.dc.html', match: /^Project(?!Home)/ },
-      { label: 'Comparisons', icon: 'cmp', href: 'ComparisonRun.dc.html', match: /^Comparison/ },
       { label: 'Market data', icon: 'chart', href: 'placeholder.html?n=Market%20data' } ] },
     { id: 'lib', label: 'Assumption Library', icon: 'lib', items: [
       { label: 'Entities', icon: 'bld', href: 'placeholder.html?n=Entities' },
@@ -32,8 +31,7 @@
   ];
   var VIEWS = [
     ['Home', 'ProjectHome.dc.html'], ['Project library', 'ProjectLibrary.dc.html'], ['Project: Settings', 'ProjectSettings.dc.html'], ['Project: In progress (next step Inputs)', 'ProjectInProgress.dc.html'], ['Project: Settings (historical run)', 'ProjectSettingsHistorical.dc.html'], ['Project: Data', 'ProjectData.dc.html'], ['Project: Data warnings', 'ProjectWarnings.dc.html'], ['Project: Inputs', 'ProjectInputs.dc.html'], ['Project: Run', 'ProjectRun.dc.html'],
-    ['Results: Overview, all scenarios', 'ProjectResults.dc.html'], ['Results: Overview, one scenario', 'ProjectResultsOne.dc.html'], ['Results: Liquidity walk', 'ProjectResultsWalk.dc.html'], ['Results: Cash flows over time', 'ProjectResultsCash.dc.html'], ['Results: Breakdown', 'ProjectResultsBreakdown.dc.html'], ['Results: Monetization', 'ProjectResultsMonetization.dc.html'], ['Project: What-If', 'ProjectCompare.dc.html'],
-    ['Comparison: run vs run', 'ComparisonRun.dc.html'], ['Comparison: project vs what-if', 'ComparisonWhatIf.dc.html'],
+    ['Results: Overview, all scenarios', 'ProjectResults.dc.html'], ['Results: Overview, one scenario', 'ProjectResultsOne.dc.html'], ['Results: Liquidity walk', 'ProjectResultsWalk.dc.html'], ['Results: Cash flows over time', 'ProjectResultsCash.dc.html'], ['Results: Breakdown', 'ProjectResultsBreakdown.dc.html'], ['Results: Monetization', 'ProjectResultsMonetization.dc.html'], ['Project: What-If tab', 'ProjectWhatIfs.dc.html'], ['Project: Compare tab', 'ProjectCompare.dc.html'], ['What-If: Settings (same tabs as a project)', 'ProjectWhatIf.dc.html'],
     ['Assumptions: Release R3', 'AssumptionViewOnly.dc.html'], ['Assumptions: Release R2', 'AssumptionViewOnlyR2.dc.html'], ['Assumptions: editor (draft)', 'AssumptionViewer.dc.html'], ['Assumptions: changes', 'AssumptionChangeViewer.dc.html'],
     ['Chart of accounts: V3', 'ChartViewOnly.dc.html'], ['Chart of accounts: V2', 'ChartViewOnlyV2.dc.html'], ['Chart of accounts: editor (draft V4)', 'ChartEditor.dc.html']
   ];

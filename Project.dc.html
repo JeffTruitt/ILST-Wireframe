@@ -37,12 +37,12 @@ button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
 </div>
 
 <div style="flex: 1 1 0; min-width: 0; display: flex; flex-direction: column">
-<div style="padding: 16px 24px; border-bottom: 1px solid #eceef1; font-size: 12px; color: #4a5a70">Projects / <b style="color: #1a2942">{{ p.name }} - {{ crumbTab }}</b></div>
+<div style="padding: 16px 24px; border-bottom: 1px solid #eceef1; font-size: 12px; color: #4a5a70">Projects / {{ crumbParent }}<b style="color: #1a2942">{{ p.name }} - {{ crumbTab }}</b></div>
 
 <div style="padding: 20px 24px 0; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap">
 <div style="display: flex; flex-direction: column; gap: 4px">
 <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap">
-<h1 style="margin: 0; font-size: 18px; font-weight: 700">Project | {{ p.name }}</h1>
+<h1 style="margin: 0; font-size: 18px; font-weight: 700">{{ kindLabel }} | {{ p.name }}</h1>
 <span style="{{ p.pillStyle }}">{{ p.status }}</span>
 </div>
 <div style="font-size: 11px; color: #4a5a70">{{ p.sub }}</div>
@@ -66,15 +66,15 @@ button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
 <sc-if value="{{ tabSettings }}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 16px; border: 1px solid #eceef1; border-radius: 8px">
 <div style="padding: 14px 14px 10px">
-<div style="font-size: 14px; font-weight: 600">Project</div>
-<div style="font-size: 11px; color: #4a5a70; margin-top: 2px">The name is yours to change. It shows in the page title, Project | name, and wherever the project is listed.</div>
+<div style="font-size: 14px; font-weight: 600">{{ kindLabel }}</div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 2px">{{ nameHelp }}</div>
 </div>
 <div style="padding: 0 14px 14px">
-<div style="font-size: 11px; color: #4a5a70; margin-bottom: 4px" id="proj-name-l">Project name</div>
+<div style="font-size: 11px; color: #4a5a70; margin-bottom: 4px" id="proj-name-l">{{ kindLabel }} name</div>
 <sc-if value="{{ nameView }}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; gap: 10px; align-items: center; min-height: 36px">
 <span aria-labelledby="proj-name-l" style="font-size: 13px; font-weight: 600; color: #1a2942">{{ nameVal }}</span>
-<button type="button" onClick="{{ startEdit }}" aria-label="Edit project name" title="Edit project name" style="width: 32px; height: 32px; border: 1px solid #c3ccd6; border-radius: 5px; background: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#1a2942" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5l2.5 2.5L5.5 13H3v-2.5L11 2.5z"></path></svg></button>
+<button type="button" onClick="{{ startEdit }}" aria-label="Edit name" title="Edit name" style="width: 32px; height: 32px; border: 1px solid #c3ccd6; border-radius: 5px; background: #fff; display: inline-flex; align-items: center; justify-content: center; padding: 0"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#1a2942" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 2.5l2.5 2.5L5.5 13H3v-2.5L11 2.5z"></path></svg></button>
 <sc-if value="{{ nameSaved }}" hint-placeholder-val="{{ false }}"><span role="status" style="font-size: 11px; color: #1f5c3d">Name saved</span></sc-if>
 </div>
 </sc-if>
@@ -119,10 +119,10 @@ button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
 
 <sc-if value="{{ tabRun }}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 16px; border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
-<div style="font-size: 14px; font-weight: 600">Run project</div>
-<div style="font-size: 11px; color: #4a5a70; margin-top: 2px; max-width: 760px">Runs every scenario on the approved dataset, with the versions locked on the Settings tab. A project is run once.</div>
+<div style="font-size: 14px; font-weight: 600">{{ runTitle }}</div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 2px; max-width: 760px">Runs every scenario on the approved dataset, with the versions locked on the Settings tab. {{ runOnce }}</div>
 <div style="margin-top: 12px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap">
-<button type="button" style="background: #1a2942; color: #fff; border: 0; border-radius: 5px; padding: 8px 18px; min-height: 36px; font-size: 12px; font-weight: 600">Run project</button>
+<button type="button" style="background: #1a2942; color: #fff; border: 0; border-radius: 5px; padding: 8px 18px; min-height: 36px; font-size: 12px; font-weight: 600">{{ runTitle }}</button>
 <div style="display: flex; gap: 8px; align-items: center; background: #e3f1e9; border: 1px solid #bcdcc8; border-radius: 6px; padding: 7px 12px; font-size: 11px; color: #1f5c3d"><span aria-hidden="true" style="font-weight: 700">&#10003;</span><span><b>Run complete.</b> {{ runLine }}</span></div>
 <button type="button" onClick="{{ viewResults }}" style="background: #fff; border: 1px solid #d5dae1; border-radius: 5px; padding: 8px 14px; min-height: 36px; font-size: 11px; color: #1a2942">View results</button>
 </div>
@@ -221,6 +221,32 @@ button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
 </div>
 </sc-if>
 
+<sc-if value="{{ tabCompare }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
+<div style="font-size: 14px; font-weight: 600">Compare</div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 2px; max-width: 760px">{{ cmpDesc }}</div>
+<div style="margin-top: 12px; display: flex; gap: 10px; align-items: flex-end; flex-wrap: wrap">
+<div>
+<label for="cmp-with" style="display: block; font-size: 11px; color: #4a5a70; margin-bottom: 4px">Compare {{ selfName }} with</label>
+<select id="cmp-with" onChange="{{ onCmp }}" style="min-height: 36px; min-width: 320px; padding: 6px 10px; border: 1px solid #b7c0cc; border-radius: 5px; font-family: inherit; font-size: 12px; color: #1a2942; background: #fff">
+<sc-for list="{{ cmpOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.id }}" selected="{{ o.on }}">{{ o.label }}</option></sc-for>
+</select>
+</div>
+<span style="font-size: 11px; color: #4a5a70">{{ cmpHint }}</span>
+</div>
+</div>
+<sc-if value="{{ cmpIsPrior }}" hint-placeholder-val="{{ false }}"><div style="margin-top: 12px; border: 1px solid #eceef1; border-radius: 8px"><dc-import name="Comparison" kind="run" embedded="{{ yes }}" show="compare" na="{{ cmpNa }}" nb="{{ cmpNb }}"></dc-import></div></sc-if>
+<sc-if value="{{ cmpIsWi }}" hint-placeholder-val="{{ true }}"><div style="margin-top: 12px; border: 1px solid #eceef1; border-radius: 8px"><dc-import name="Comparison" kind="whatif" embedded="{{ yes }}" show="compare" na="{{ cmpNa }}" nb="{{ cmpNb }}"></dc-import></div></sc-if>
+</sc-if>
+
+<sc-if value="{{ tabChangesEd }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; border: 1px solid #eceef1; border-radius: 8px">
+<div style="padding: 14px 14px 0"><div style="font-size: 14px; font-weight: 600">Assumption changes</div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 2px; max-width: 760px">What this what-if changes from Release R3. These are the only difference from the project. Everything else on this page is the project&rsquo;s.</div></div>
+<dc-import name="Comparison" kind="whatif" embedded="{{ yes }}" show="changes" na="{{ parentName }}" nb="{{ p.name }}"></dc-import>
+</div>
+</sc-if>
+
 <sc-for list="{{ blocks }}" as="b" hint-placeholder-count="2">
 <div style="margin-top: 16px; border: 1px solid #eceef1; border-radius: 8px">
 <div style="padding: 14px 14px 10px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap">
@@ -260,7 +286,7 @@ button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
 </div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":null,"default":"done"},"tab":{"editor":null,"default":"settings"},"sub":{"editor":null,"default":"loaded"},"scen":{"editor":null,"default":"all"},"version":{"editor":null,"default":"R3"},"$preview":{"width":1216,"height":1100}}'>
+<script type="text/x-dc" data-dc-script data-props='{"kind":{"editor":null,"default":"project"},"stage":{"editor":null,"default":"done"},"tab":{"editor":null,"default":"settings"},"sub":{"editor":null,"default":"loaded"},"scen":{"editor":null,"default":"all"},"version":{"editor":null,"default":"R3"},"$preview":{"width":1216,"height":1100}}'>
 class Component extends DCLogic {
 _hcAll() {
 const hosts = [];
@@ -303,6 +329,8 @@ const P = this.props || {}, S = this.state || {};
 const nm = (S.saved !== undefined) ? S.saved : null;
 const tab = S.tab || P.tab || 'settings';
 const stage = P.stage || 'done';
+const wi = P.kind === 'whatif';
+const PARENT = 'Q3 2026 Quarterly ILST';
 const sub = S.sub || P.sub || 'loaded';
 const ver = P.version || 'R3';
 const hist = ver !== 'R3';
@@ -314,16 +342,17 @@ const pill = (k) => 'font-size:11px;font-weight:600;border-radius:10px;padding:2
 const p = hist
 ? { name: 'Q2 2026 Quarterly ILST', asof: '2026-06-30', loaded: '2026-07-01', rel: 'R2 · superseded', relShort: 'Release R2', status: 'Attested', st: 'mute', mkt: '2026-06-30 · load 06:01', snap: 'Q2 2026 snapshot' }
 : { name: 'Q3 2026 Quarterly ILST', asof: '2026-09-30', loaded: '2026-10-01', rel: 'R3 · Production', relShort: 'Release R3', status: 'Complete', st: 'ok', mkt: '2026-09-30 · load 06:01', snap: 'Q3 2026 snapshot' };
+if (wi) Object.assign(p, { name: 'What-if 4', status: 'What-if', st: 'info' });
 const editingName = !!S.editing;
 const draft = (S.draft !== undefined) ? S.draft : (nm === null ? p.name : nm);
 const canSave = draft.trim().length > 0;
-const crumbTab = { settings: 'Settings', data: 'Data', inputs: 'Inputs', run: 'Run', results: 'Results', compare: 'What-If' }[tab];
+const crumbTab = { settings: 'Settings', data: 'Data', inputs: 'Inputs', run: 'Run', results: 'Results', whatif: 'What-If', compare: 'Compare' }[tab];
 const proj = {
 name: (nm === null ? p.name : (nm.trim() || '(project name)')), status: stage === 'done' ? p.status : 'Saved', pillStyle: pill(stage === 'done' ? p.st : 'mute'),
-sub: ({ settings: 'The project name, the version of each type it is locked to, and the settings it was run with', data: 'Project data as of ' + p.asof + ': what was loaded, and any warnings on it', inputs: 'Amounts entered for ' + p.asof + ' that the run needs on top of the loaded data', run: 'Run the project and check that the run completed', results: 'Results of the run, as of ' + p.asof, compare: 'Open a what-if on this project, and see its comparisons' })[tab]
+sub: ({ settings: 'The project name, the version of each type it is locked to, and the settings it was run with', data: 'Project data as of ' + p.asof + ': what was loaded, and any warnings on it', inputs: 'Amounts entered for ' + p.asof + ' that the run needs on top of the loaded data', run: 'Run the project and check that the run completed', results: 'Results of the run, as of ' + p.asof, whatif: 'Open a what-if on this project. A what-if is a child of the project and looks and runs the same way', compare: 'Compare ' + (nm === null ? p.name : nm) + ' with a prior project or with a what-if' })[tab]
 };
-const ctxItems = [{ k: 'As-of date', v: p.asof }, { k: 'Assumption release', v: p.rel }, { k: 'Scenarios', v: 'Base, Idiosyncratic' }, { k: 'Run scope', v: 'Consolidated group' }];
-const TABS = [['settings', 'Settings'], ['data', 'Data'], ['inputs', 'Inputs'], ['run', 'Run'], ['results', 'Results'], ['compare', 'What-If']];
+const ctxItems = (wi ? [{ k: 'Opened from', v: PARENT }] : []).concat([{ k: 'As-of date', v: p.asof }, { k: 'Assumption release', v: p.rel }, { k: 'Scenarios', v: 'Base, Idiosyncratic' }, { k: 'Run scope', v: 'Consolidated group' }]);
+const TABS = [['settings', 'Settings'], ['data', 'Data'], ['inputs', 'Inputs'], ['run', 'Run'], ['results', 'Results']].concat(wi ? [] : [['whatif', 'What-If']]).concat([['compare', 'Compare']]);
 const STEPS = ['data', 'inputs', 'run', 'results'];
 const stepState = (k) => { const i = STEPS.indexOf(k); if (i < 0) return ''; if (stage === 'done') return 'done'; const c = STEPS.indexOf(stage); return i < c ? 'done' : (i === c ? 'next' : 'todo'); };
 const STXT = { done: 'Complete', next: 'Next step: action needed', todo: 'Not started' };
@@ -349,19 +378,19 @@ const vrow = (type, ver, href, st) => ({ type: type, ver: ver, href: href || '',
 const stt = hist ? 'Superseded' : 'Production';
 const versions = [
 vrow('Chart of accounts', hist ? 'V2' : 'V3', hist ? 'ChartViewOnlyV2.dc.html' : 'ChartViewOnly.dc.html', stt),
-vrow('Assumptions', p.relShort, hist ? 'AssumptionViewOnlyR2.dc.html' : 'AssumptionViewOnly.dc.html', stt),
+vrow('Assumptions', wi ? 'What-if version of Release R3' : p.relShort, hist ? 'AssumptionViewOnlyR2.dc.html' : 'AssumptionViewOnly.dc.html', wi ? 'What-if' : stt),
 vrow('Entities', hist ? 'V1' : 'V2', '', stt),
 vrow('Limits & Triggers', hist ? 'V2' : 'V3', '', stt)
 ];
 if (tab === 'settings') {
 blocks = [
-{ title: 'Data and run', desc: 'Set when the project was created.', hasDesc: true, hasHead: false, grid: '220px minmax(0, 1fr)', head: [], rows: [
+{ title: 'Data and run', desc: wi ? 'The same as the project this what-if was opened from. A what-if never has data of its own.' : 'Set when the project was created.', hasDesc: true, hasHead: false, grid: '220px minmax(0, 1fr)', head: [], rows: (wi ? [R([T('Opened from'), LK(PARENT, 'ProjectSettings.dc.html')])] : []).concat([
 R([T('As-of date'), T(p.asof)]),
 R([T('Dataset'), T('Snowflake data share \u00b7 ' + p.snap + ' \u00b7 34 records \u00b7 loaded ' + p.loaded)]),
 R([T('Market data'), T(p.mkt)]),
 R([T('Run scope'), T('Consolidated group (every entity)')]),
 R([T('Scenarios'), T('Base, Idiosyncratic')])
-] },
+]) },
 { title: 'Run settings', desc: '', hasDesc: false, hasHead: false, grid: '220px minmax(0, 1fr)', head: [], rows: [
 R([T('Loan and MBS cash flows'), T('Business-as-usual (prepayment on)')]),
 R([T('Calculation'), T('Liquidity gap cash flows on the current positions \u00b7 daily for the first 365 days, then monthly buckets \u00b7 every scenario back to back')])
@@ -605,15 +634,11 @@ R([T('', { sx: TOT }), T('Need after cash at the Fed', { sx: TOT }), T('', { sx:
 ] }
 ];
 }
-} else if (tab === 'compare') {
+} else if (tab === 'whatif') {
 blocks = [
-{ title: 'What-ifs on this project', hasAction: true, action: 'New What-If', desc: 'Change the assumptions on this project\u2019s saved cash flows to see what moves the ratio. A what-if never changes this project and is not for reporting.', hasDesc: true, hasHead: true, grid: 'minmax(0, 1.6fr) 110px minmax(0, 1fr)', head: [H('What-if'), H('Changes', 'right'), H('Last run')], rows: [
-R([LK('What-if 4', 'ComparisonWhatIf.dc.html'), N('3'), T('2026-10-02 11:05')]),
-R([LK('What-if 3', 'ComparisonWhatIf.dc.html'), N('1'), T('2026-10-02 09:14')])
-] },
-{ title: 'Comparisons', hasAction: true, action: 'New Comparison', desc: 'A comparison is a child of both things it compares. Open one from here.', hasDesc: true, hasHead: true, grid: 'minmax(0, 1.6fr) minmax(0, 1fr)', head: [H('Comparison'), H('Kind')], rows: [
-R([LK(p.name + ' vs Q2 2026 Quarterly ILST', 'ComparisonRun.dc.html'), T('Run vs run')]),
-R([LK(p.name + ' vs What-if 4', 'ComparisonWhatIf.dc.html'), T('Project vs what-if project')])
+{ title: 'What-ifs on this project', hasAction: true, action: 'New What-If', desc: 'A what-if is a child of this project. It has the same tabs as a project, but its assumptions are its own. Open one to change its assumptions, run it and see its results. It never changes this project and is not for reporting.', hasDesc: true, hasHead: true, grid: 'minmax(0, 1.6fr) 110px minmax(0, 1fr)', head: [H('What-if'), H('Changes', 'right'), H('Last run')], rows: [
+R([LK('What-if 4', 'ProjectWhatIf.dc.html'), N('3'), T('2026-10-02 11:05')]),
+R([LK('What-if 3', 'ProjectWhatIf.dc.html'), N('1'), T('2026-10-02 09:14')])
 ] }
 ];
 } else if (tab === 'data' && sub === 'loaded') {
@@ -678,6 +703,10 @@ R([T('1 notch'), N(fmt(10))]), R([T('2 notches'), N(fmt(25))]), R([T('3 notches'
 ] }
 ];
 }
+const cmpOptsAll = wi ? [['main', PARENT + ' (main project)'], ['prior', 'Q2 2026 Quarterly ILST (prior project)']] : [['wi4', 'What-if 4 (what-if)'], ['wi3', 'What-if 3 (what-if)'], ['prior', 'Q2 2026 Quarterly ILST (prior project)']];
+const cmpSel = (S.cmp && cmpOptsAll.some((o) => o[0] === S.cmp)) ? S.cmp : cmpOptsAll[0][0];
+const selfNm = (nm === null ? p.name : (nm.trim() || p.name));
+const cmpPair = cmpSel === 'prior' ? { kind: 'run', na: selfNm, nb: 'Q2 2026 Quarterly ILST' } : (cmpSel === 'main' ? { kind: 'whatif', na: PARENT, nb: selfNm } : { kind: 'whatif', na: selfNm, nb: cmpSel === 'wi3' ? 'What-if 3' : 'What-if 4' });
 this._uid = this._uid || Math.random().toString(36).slice(2, 8);
 this._cards = cards;
 const ENT = [['grp', 'Consolidated group', 0, ['hold', 'bsub']], ['hold', 'Holdco', 1, []], ['bsub', 'Banking subsidiaries', 1, ['bankA', 'bankB']], ['bankA', 'Bank A (example bank)', 2, []], ['bankB', 'Bank B', 2, []]];
@@ -700,7 +729,7 @@ cards.forEach((c, i) => { c.hid = this._uid + '-' + i; c.key = c.key + '|' + (ty
 return {
 p: proj, crumbTab: crumbTab, ctxItems: ctxItems,
 tabData: tab === 'data', tabAssump: tab === 'assumptions',
-tabs: tabs, notAssump: true,
+tabs: tabs, notAssump: true, kindLabel: wi ? 'What-If' : 'Project', crumbParent: wi ? PARENT + ' / ' : '', nameHelp: wi ? 'The name is yours to change. It shows in the page title, What-If | name, and wherever the what-if is listed.' : 'The name is yours to change. It shows in the page title, Project | name, and wherever the project is listed.', runTitle: wi ? 'Run what-if' : 'Run project', runOnce: wi ? 'A what-if is run the same way as a project, and the project is not touched.' : 'A project is run once.', tabCompare: tab === 'compare', tabChangesEd: wi && tab === 'inputs', parentName: PARENT, selfName: selfNm, cmpDesc: wi ? 'By default this what-if is compared with the project it was opened from. Choose another project to compare with.' : 'Compare this project with a what-if on it, or with a prior project.', cmpOpts: cmpOptsAll.map((o) => ({ id: o[0], label: o[1], on: o[0] === cmpSel })), onCmp: (e) => this.setState({ cmp: e.target.value }), cmpHint: 'Differences only. The assumptions that changed and the results that moved.', cmpIsPrior: cmpPair.kind === 'run', cmpIsWi: cmpPair.kind === 'whatif', cmpNa: cmpPair.na, cmpNb: cmpPair.nb,
 subs: subs, isCoa: sub === 'coa' && tab === 'data', coaVer: hist ? 'V2' : 'V3', coaNote: 'The chart of accounts this project is locked to (' + (hist ? 'Version 2' : 'Version 3') + '), with the balance each account carries from the loaded data as of ' + p.asof + '. Open an account group to see the leaves under it. Accounts with no balance show a dash.', isLoaded: sub === 'loaded' && tab === 'data', kpis: kpis, hasNote: !!note && tab === 'data', note: note, blocks: blocks,
 assumpVer: ver, yes: true, no: false,
 tabResults: showRes, entOpen: entOpen, entLabel: entLabel, entRows: entRows, entNoteOn: !entOnlyA, entNote: 'Figures below are the example data for Bank A. For several entities they will be the sum across the selected entities, with the flows between them netted.', toggleEntPanel: () => this.setState({ entOpen: !entOpen }), closeEntPanel: () => this.setState({ entOpen: false }), cards: cards, rkpis: rkpis, scenOpts: scenOpts, onScen: (e) => this.setState({ scen: e.target.value }), rsubs: rsubs, rIntro: rIntro,
