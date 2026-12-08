@@ -221,6 +221,39 @@ button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
 </div>
 </sc-if>
 
+<sc-if value="{{ tabInputs }}" hint-placeholder-val="{{ false }}">
+<div role="tablist" aria-label="Input views" style="margin-top: 14px; border-bottom: 1px solid #eceef1; display: flex; gap: 22px">
+<sc-for list="{{ isubs }}" as="s" hint-placeholder-count="2">
+<button type="button" role="tab" aria-selected="{{ s.on }}" onClick="{{ s.pick }}" style="{{ s.style }}">{{ s.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ tabVers }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 16px; border: 1px solid #eceef1; border-radius: 8px">
+<div style="padding: 14px 14px 10px">
+<div style="font-size: 14px; font-weight: 600">Versions in use</div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 2px; max-width: 760px">{{ versNote }} Open one to see it in the Assumption Library.</div>
+</div>
+<div style="padding: 0 14px 14px; overflow-x: auto">
+<div role="table" aria-label="Versions in use" style="border: 1px solid #e6e9ee; border-radius: 4px; min-width: 560px">
+<div role="row" style="display: grid; grid-template-columns: 220px minmax(0, 1fr) 140px; background: #f7f8fa; border-bottom: 1px solid #e6e9ee">
+<div role="columnheader" style="padding: 9px 10px; font-size: 11px; color: #3a4a60">Type</div>
+<div role="columnheader" style="padding: 9px 10px; font-size: 11px; color: #3a4a60">Version</div>
+<div role="columnheader" style="padding: 9px 10px; font-size: 11px; color: #3a4a60">Status</div>
+</div>
+<sc-for list="{{ versRows }}" as="v" hint-placeholder-count="3">
+<div role="row" style="display: grid; grid-template-columns: 220px minmax(0, 1fr) 140px; border-bottom: 1px solid #eceef1">
+<div role="cell" style="padding: 10px; font-size: 11px; display: flex; align-items: center; font-weight: 600">{{ v.type }}</div>
+<div role="cell" style="padding: 10px; font-size: 11px; display: flex; align-items: center"><a href="{{ v.href }}" style="color: #1f4f75; font-weight: 600; text-decoration: underline; text-underline-offset: 2px">{{ v.ver }}</a></div>
+<div role="cell" style="padding: 10px; font-size: 11px; display: flex; align-items: center"><span style="{{ v.pillStyle }}">{{ v.status }}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
 <sc-if value="{{ tabCompare }}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 16px; border: 1px solid #eceef1; border-radius: 8px; padding: 14px">
 <div style="font-size: 14px; font-weight: 600">Compare</div>
@@ -241,8 +274,8 @@ button:focus-visible{outline:2px solid #2f6690;outline-offset:2px}
 
 <sc-if value="{{ tabChangesEd }}" hint-placeholder-val="{{ false }}">
 <div style="margin-top: 16px; border: 1px solid #eceef1; border-radius: 8px">
-<div style="padding: 14px 14px 0"><div style="font-size: 14px; font-weight: 600">Assumption changes</div>
-<div style="font-size: 11px; color: #4a5a70; margin-top: 2px; max-width: 760px">What this what-if changes from Release R3. These are the only difference from the project. Everything else on this page is the project&rsquo;s.</div></div>
+<div style="padding: 14px 14px 0"><div style="font-size: 14px; font-weight: 600">Quick change</div>
+<div style="font-size: 11px; color: #4a5a70; margin-top: 2px; max-width: 760px">Make a quick change to the assumptions of this what-if. They are the only difference from the project. To see them next to the project&rsquo;s, open the Compare tab.</div></div>
 <dc-import name="Comparison" kind="whatif" embedded="{{ yes }}" show="changes" na="{{ parentName }}" nb="{{ p.name }}"></dc-import>
 </div>
 </sc-if>
@@ -332,6 +365,7 @@ const stage = P.stage || 'done';
 const wi = P.kind === 'whatif';
 const PARENT = 'Q3 2026 Quarterly ILST';
 const sub = S.sub || P.sub || 'loaded';
+const isub = S.isub || 'inputs';
 const ver = P.version || 'R3';
 const hist = ver !== 'R3';
 const PILL = {
@@ -349,7 +383,7 @@ const canSave = draft.trim().length > 0;
 const crumbTab = { settings: 'Settings', data: 'Data', inputs: 'Inputs', run: 'Run', results: 'Results', whatif: 'What-If', compare: 'Compare' }[tab];
 const proj = {
 name: (nm === null ? p.name : (nm.trim() || '(project name)')), status: stage === 'done' ? p.status : 'Saved', pillStyle: pill(stage === 'done' ? p.st : 'mute'),
-sub: ({ settings: 'The project name, the version of each type it is locked to, and the settings it was run with', data: 'Project data as of ' + p.asof + ': what was loaded, and any warnings on it', inputs: 'Amounts entered for ' + p.asof + ' that the run needs on top of the loaded data', run: 'Run the project and check that the run completed', results: 'Results of the run, as of ' + p.asof, whatif: 'Open a what-if on this project. A what-if is a child of the project and looks and runs the same way', compare: 'Compare ' + (nm === null ? p.name : nm) + ' with a prior project or with a what-if' })[tab]
+sub: ({ settings: 'The project name, the version of each type it is locked to, and the settings it was run with', data: 'Project data as of ' + p.asof + ': what was loaded, and any warnings on it', inputs: (isub === 'assumptions' ? 'The assumption, chart and scenario versions in use' + (wi ? ', and quick changes to this what-if\u2019s assumptions' : '') : 'Amounts entered for ' + p.asof + ' that the run needs on top of the loaded data'), run: 'Run the project and check that the run completed', results: 'Results of the run, as of ' + p.asof, whatif: 'Open a what-if on this project. A what-if is a child of the project and looks and runs the same way', compare: 'Compare ' + (nm === null ? p.name : nm) + ' with a prior project or with a what-if' })[tab]
 };
 const ctxItems = (wi ? [{ k: 'Opened from', v: PARENT }] : []).concat([{ k: 'As-of date', v: p.asof }, { k: 'Assumption release', v: p.rel }, { k: 'Scenarios', v: 'Base, Idiosyncratic' }, { k: 'Run scope', v: 'Consolidated group' }]);
 const TABS = [['settings', 'Settings'], ['data', 'Data'], ['inputs', 'Inputs'], ['run', 'Run'], ['results', 'Results']].concat(wi ? [] : [['whatif', 'What-If']]).concat([['compare', 'Compare']]);
@@ -358,6 +392,8 @@ const stepState = (k) => { const i = STEPS.indexOf(k); if (i < 0) return ''; if 
 const STXT = { done: 'Complete', next: 'Next step: action needed', todo: 'Not started' };
 const tabs = TABS.map((t) => ({ label: t[1], on: tab === t[0], dis: false, stepSt: stepState(t[0]), hasStep: !!stepState(t[0]), isDone: stepState(t[0]) === 'done', isNext: stepState(t[0]) === 'next', isTodo: stepState(t[0]) === 'todo', stepTxt: STXT[stepState(t[0])] || '', pick: () => this.setState({ tab: t[0] }),
 style: 'background:none;border:0;border-bottom:2px solid ' + (tab === t[0] ? '#1a2942' : 'transparent') + ';margin-bottom:-1px;padding:12px 0 10px;min-height:44px;font-size:12px;color:' + (tab === t[0] ? '#1a2942' : '#4a5a70') + ';' + (tab === t[0] ? 'font-weight:700;' : '') }));
+const ISUBS = [['inputs', 'Inputs'], ['assumptions', 'Assumptions']];
+const isubs = ISUBS.map((s) => ({ label: s[1], on: isub === s[0], pick: () => this.setState({ isub: s[0] }), style: 'background:none;border:0;border-bottom:2px solid ' + (isub === s[0] ? '#1a2942' : 'transparent') + ';padding:12px 0 10px;min-height:40px;font-size:11px;color:' + (isub === s[0] ? '#1a2942' : '#4a5a70') + ';' + (isub === s[0] ? 'font-weight:700;' : '') }));
 const SUBS = [['loaded', 'Loaded data', false], ['coa', 'Chart of accounts', false], ['unmapped', 'Unmapped (1)', true], ['warnings', 'Data warnings (2)', true]];
 const subs = SUBS.map((s) => ({
 label: s[1], on: sub === s[0], dot: s[2], pick: () => this.setState({ sub: s[0] }),
@@ -688,6 +724,8 @@ R([PL('Passed', 'ok'), T('One-sided intercompany tags: every intercompany positi
 R([PL('Passed', 'ok'), T('No loop of % transfers between entities')])
 ] }
 ];
+} else if (tab === 'inputs' && isub === 'assumptions') {
+blocks = [];
 } else if (tab === 'inputs') {
 blocks = [
 { title: 'Known future flows', desc: 'Amounts and dates for this as-of date. The % of each flow paid comes from the scenario.', hasDesc: true, hasHead: true, grid: '190px minmax(0, 1.4fr) 100px 120px 70px', head: [H('Leaf'), H('Name'), H('$M', 'right'), H('Date'), H('Day', 'right')], rows: [
@@ -729,7 +767,7 @@ cards.forEach((c, i) => { c.hid = this._uid + '-' + i; c.key = c.key + '|' + (ty
 return {
 p: proj, crumbTab: crumbTab, ctxItems: ctxItems,
 tabData: tab === 'data', tabAssump: tab === 'assumptions',
-tabs: tabs, notAssump: true, kindLabel: wi ? 'What-If' : 'Project', crumbParent: wi ? PARENT + ' / ' : '', nameHelp: wi ? 'The name is yours to change. It shows in the page title, What-If | name, and wherever the what-if is listed.' : 'The name is yours to change. It shows in the page title, Project | name, and wherever the project is listed.', runTitle: wi ? 'Run what-if' : 'Run project', runOnce: wi ? 'A what-if is run the same way as a project, and the project is not touched.' : 'A project is run once.', tabCompare: tab === 'compare', tabChangesEd: wi && tab === 'inputs', parentName: PARENT, selfName: selfNm, cmpDesc: wi ? 'By default this what-if is compared with the project it was opened from. Choose another project to compare with.' : 'Compare this project with a what-if on it, or with a prior project.', cmpOpts: cmpOptsAll.map((o) => ({ id: o[0], label: o[1], on: o[0] === cmpSel })), onCmp: (e) => this.setState({ cmp: e.target.value }), cmpHint: 'Differences only. The assumptions that changed and the results that moved.', cmpIsPrior: cmpPair.kind === 'run', cmpIsWi: cmpPair.kind === 'whatif', cmpNa: cmpPair.na, cmpNb: cmpPair.nb,
+tabs: tabs, notAssump: true, kindLabel: wi ? 'What-If' : 'Project', crumbParent: wi ? PARENT + ' / ' : '', nameHelp: wi ? 'The name is yours to change. It shows in the page title, What-If | name, and wherever the what-if is listed.' : 'The name is yours to change. It shows in the page title, Project | name, and wherever the project is listed.', runTitle: wi ? 'Run what-if' : 'Run project', runOnce: wi ? 'A what-if is run the same way as a project, and the project is not touched.' : 'A project is run once.', tabCompare: tab === 'compare', tabChangesEd: wi && tab === 'inputs' && isub === 'assumptions', tabInputs: tab === 'inputs', isubs: isubs, tabVers: tab === 'inputs' && isub === 'assumptions', versNote: wi ? 'The assumption tables are this what-if\u2019s own version. The chart of accounts and the scenarios are the project\u2019s.' : 'The versions this project is locked to for its assumptions.', versRows: [{ type: 'Assumption tables', ver: wi ? 'What-if version of Release R3' : p.relShort, href: hist ? 'AssumptionViewOnlyR2.dc.html' : 'AssumptionViewOnly.dc.html', status: wi ? 'What-if' : stt, pillStyle: wi ? pill('info') : pill(hist ? 'mute' : 'ok') }, { type: 'Chart of accounts', ver: hist ? 'V2' : 'V3', href: hist ? 'ChartViewOnlyV2.dc.html' : 'ChartViewOnly.dc.html', status: stt, pillStyle: pill(hist ? 'mute' : 'ok') }, { type: 'Scenarios', ver: hist ? 'V1' : 'V2', href: 'placeholder.html?n=Scenarios', status: 'Saved', pillStyle: pill('mute') }], parentName: PARENT, selfName: selfNm, cmpDesc: wi ? 'By default this what-if is compared with the project it was opened from. Choose another project to compare with.' : 'Compare this project with a what-if on it, or with a prior project.', cmpOpts: cmpOptsAll.map((o) => ({ id: o[0], label: o[1], on: o[0] === cmpSel })), onCmp: (e) => this.setState({ cmp: e.target.value }), cmpHint: 'Differences only. The assumptions that changed and the results that moved.', cmpIsPrior: cmpPair.kind === 'run', cmpIsWi: cmpPair.kind === 'whatif', cmpNa: cmpPair.na, cmpNb: cmpPair.nb,
 subs: subs, isCoa: sub === 'coa' && tab === 'data', coaVer: hist ? 'V2' : 'V3', coaNote: 'The chart of accounts this project is locked to (' + (hist ? 'Version 2' : 'Version 3') + '), with the balance each account carries from the loaded data as of ' + p.asof + '. Open an account group to see the leaves under it. Accounts with no balance show a dash.', isLoaded: sub === 'loaded' && tab === 'data', kpis: kpis, hasNote: !!note && tab === 'data', note: note, blocks: blocks,
 assumpVer: ver, yes: true, no: false,
 tabResults: showRes, entOpen: entOpen, entLabel: entLabel, entRows: entRows, entNoteOn: !entOnlyA, entNote: 'Figures below are the example data for Bank A. For several entities they will be the sum across the selected entities, with the flows between them netted.', toggleEntPanel: () => this.setState({ entOpen: !entOpen }), closeEntPanel: () => this.setState({ entOpen: false }), cards: cards, rkpis: rkpis, scenOpts: scenOpts, onScen: (e) => this.setState({ scen: e.target.value }), rsubs: rsubs, rIntro: rIntro,
