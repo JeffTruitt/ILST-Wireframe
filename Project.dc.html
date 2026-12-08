@@ -570,7 +570,7 @@ rIntro = 'Every scenario side by side. Open a scenario to see it in detail.';
 cards = [mkLine('Ratio by scenario', 'Cumulative resources divided by cumulative net outflows, every scenario. The axis starts at 0.', 'Ratio by scenario across horizons, axis from 0', SC.map((x) => ({ name: x[1], vals: SDAT[x[0]].ratio, color: SDAT[x[0]].color })), 800, ['200%', '400%', '600%', '800%'], { v: 100, t: '100%: resources equal outflows' })];
 blocks = [
 { title: 'Every scenario · ' + HZ[hzi], desc: 'Choose the horizon above. Open a scenario to see it in detail.', hasDesc: true, hasHead: true, grid: 'minmax(140px, 1.2fr) repeat(4, minmax(0, 1fr)) minmax(0, 1fr)', head: [H('Scenario'), H('Resources ($M)', 'right'), H('Net outflows ($M)', 'right'), H('Ratio', 'right'), H('Surplus ($M)', 'right'), H('Survival horizon', 'right')], rows: SC.map((x) => { const d = SDAT[x[0]]; return R([BT(x[1], goScen(x[0])), N(M(d.res[hzi])), N(M(d.out[hzi])), N(pcs(d.ratio[hzi])), N(M(d.sur[hzi])), N(d.surv)]); }) },
-{ title: 'Ratio by horizon', desc: '', hasDesc: false, hasHead: true, grid: 'minmax(140px, 1.2fr) repeat(6, minmax(0, 1fr))', head: [H('Scenario')].concat(HZ.map((x) => H(x, 'right'))), rows: SC.map((x) => R([BT(x[1], goScen(x[0]))].concat(SDAT[x[0]].ratio.map((v) => N(pcs(v)))))) }
+{ title: 'Ratio by horizon', desc: '', hasDesc: false, hasHead: true, grid: 'minmax(140px, 1.2fr) repeat(7, minmax(0, 1fr))', head: [H('Scenario')].concat(HZ.map((x) => H(x, 'right'))).concat([H('Survival', 'right')]), rows: SC.map((x) => R([BT(x[1], goScen(x[0]))].concat(SDAT[x[0]].ratio.map((v) => N(pcs(v)))).concat([N(SDAT[x[0]].surv)]))) }
 ];
 } else if (rsub === 'scenario') {
 const d = SDAT[scen];
